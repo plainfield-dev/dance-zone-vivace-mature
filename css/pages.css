@@ -1316,3 +1316,27 @@
   font-size: var(--text-sm);
   color: var(--ink-on-dark-soft);
 }
+
+/* Flower slots: transparent-PNG cutouts of fresh flowers, laid on the soft mist surface */
+img.flower-cut {
+  object-fit: contain;
+  background: radial-gradient(70% 60% at 50% 40%, #f7f8f8, #e7e9ea);
+}
+
+.hero-photo-sub img.flower-cut {
+  padding: 2%;
+}
+
+.gallery-item img.flower-cut {
+  padding: 2% 2% 12%;
+}
+
+.step-img img.flower-cut {
+  padding: 1%;
+}
+
+.hero-badge-core img.flower-cut {
+  object-fit: contain;
+  padding: 2%;
+  background: #fff;
+}
