@@ -402,11 +402,8 @@
   width: 0;
   margin-top: 18px;
   border-radius: 0;
-  background: linear-gradient(90deg, #959ba5 0%, #e9ecf0 35%, #ffffff 50%, #b1b7c0 68%, #868c96 100%);
-  background-size: 240% 100%;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+  background: linear-gradient(90deg, #d8c99f, #e6dbbb 50%, #d8c99f);
   transition: width 1.4s var(--ease-out) 0.3s;
-  animation: silverFlow 8s linear infinite;
 }
 
 .section-head--center .section-title::after {
@@ -516,10 +513,10 @@
 
 @keyframes petalSpin {
   from {
-    transform: rotate(-70deg) scaleX(1);
+    transform: rotate(-22deg);
   }
   to {
-    transform: rotate(80deg) scaleX(0.45);
+    transform: rotate(22deg);
   }
 }
 
@@ -566,6 +563,7 @@
   width: 0.9em;
   height: 0.9em;
   flex: none;
+  color: #d8c99f;
   animation: spinSlow 24s linear infinite;
 }
 
@@ -845,7 +843,13 @@
 
 /* Petals: slightly translucent so they never hide text */
 .petal {
-  opacity: 0.85;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
 }
 
 .petals--hero {

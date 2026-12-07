@@ -64,6 +64,15 @@
   font-weight: 600;
 }
 
+.hero-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 18px;
+  background: #d8c99f;
+}
+
 .hero-title .line {
   display: block;
 }
@@ -289,6 +298,8 @@
 
 .hero-badge circle {
   fill: #fff;
+  stroke: #d8c99f;
+  stroke-width: 2;
 }
 
 .hero-leaf {
@@ -578,12 +589,20 @@
 
 @media (min-width: 900px) {
   .gallery {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 32px;
   }
 
+  .gallery-item {
+    grid-column: span 2;
+  }
+
   .gallery-item--wide {
-    grid-column: auto;
+    grid-column: span 2;
+  }
+
+  .gallery-item:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .gallery-item img {
