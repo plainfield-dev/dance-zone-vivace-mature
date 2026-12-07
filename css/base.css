@@ -33,6 +33,7 @@ body {
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
   -moz-osx-font-smoothing: grayscale;
 }
 

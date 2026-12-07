@@ -69,7 +69,7 @@
 
 .brand-sub {
   white-space: nowrap;
-  font-size: 0.875rem;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
@@ -362,11 +362,11 @@
   display: block;
   font-family: var(--font-en);
   font-weight: 600;
-  font-size: clamp(2.2rem, 1.2rem + 4.6vw, 4.6rem);
-  line-height: 1.05;
-  letter-spacing: 0.06em;
+  font-size: clamp(1.9rem, 1.1rem + 3.6vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  background: linear-gradient(105deg, #9aa0a4 0%, #d3d6d8 25%, #9aa0a4 50%, #d3d6d8 75%, #9aa0a4 100%);
+  background: linear-gradient(105deg, #70767b 0%, #aeb3b7 25%, #70767b 50%, #aeb3b7 75%, #70767b 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -384,7 +384,7 @@
 
 .section-title {
   position: relative;
-  margin-top: -0.35em;
+  margin-top: 0.4em;
   font-size: var(--text-h2);
   display: inline-block;
 }
