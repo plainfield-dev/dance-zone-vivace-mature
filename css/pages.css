@@ -70,15 +70,15 @@
 
 .hero-title .ch {
   display: inline-block;
-  animation: chJump 1.6s var(--ease-out) both, chBounce 6s ease-in-out 2.4s infinite;
-  animation-delay: calc(var(--i) * 140ms), calc(2.4s + var(--i) * 260ms);
+  animation: chJump 0.9s var(--ease-bounce) both, chBounce 2.4s ease-in-out 1.6s infinite;
+  animation-delay: calc(var(--i) * 70ms), calc(1.6s + var(--i) * 120ms);
 }
 
+/* Same bouncy per-character motion as the playful edition; colour/typeface stay monochrome & mincho */
 @keyframes chJump {
   from {
     opacity: 0;
-    transform: translateY(0.5em);
-    filter: blur(6px);
+    transform: translateY(1.1em) rotate(12deg) scale(0.6);
   }
 }
 
@@ -89,7 +89,7 @@
     transform: none;
   }
   82% {
-    transform: translateY(-0.09em);
+    transform: translateY(-0.14em) rotate(-3deg);
   }
   90% {
     transform: translateY(0.02em);
