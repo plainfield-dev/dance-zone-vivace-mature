@@ -7,7 +7,7 @@
       <ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(216 50 50)"/>
       <ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(288 50 50)"/>
     </g>
-    <circle cx="50" cy="50" r="9" fill="#b4b9c2"/>
+    <circle cx="50" cy="50" r="9" fill="#f2c14e"/>
   </symbol>
   <symbol id="leaf" viewBox="0 0 100 100">
     <path d="M12 88 C 8 40 40 8 90 10 C 92 58 62 90 12 88 Z" fill="currentColor"/>

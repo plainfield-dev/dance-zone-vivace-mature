@@ -157,27 +157,37 @@
     }
   }
 
-  /* 5. Falling music notes (decorative) ------------------------------- */
-  function petalSvg(kind, gold) {
-    /* Monochrome silver / light-gray music notes; a few get a pale champagne-gold tone */
-    var fill = gold ? "#d8c99f" : kind % 2 ? "#b8bcc1" : "#c9cdd1";
-    var open = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="' + fill + '" stroke="' + fill + '" stroke-width="2" stroke-linecap="round">';
-    var shapes = [
-      /* eighth note */
-      '<ellipse cx="14" cy="31" rx="6" ry="4.4" stroke="none" transform="rotate(-20 14 31)"/><path d="M19.5 30 V7 C22 14 30 15 29 23" fill="none"/>',
-      /* quarter note */
-      '<ellipse cx="17" cy="31" rx="6.4" ry="4.6" stroke="none" transform="rotate(-20 17 31)"/><path d="M22.6 30 V6" fill="none"/>',
-      /* beamed pair */
-      '<ellipse cx="9" cy="31" rx="5.2" ry="3.8" stroke="none" transform="rotate(-20 9 31)"/><ellipse cx="28" cy="27" rx="5.2" ry="3.8" stroke="none" transform="rotate(-20 28 27)"/><path d="M13.6 30 V9 L32.6 5 V26 M13.6 13 L32.6 9" fill="none"/>'
-    ];
-    return open + shapes[kind % 3] + "</g></svg>";
+  /* 5. Falling music notes, petals & leaves (decorative) ---------------- */
+  function petalSvg(kind) {
+    if (kind === 0) {
+      /* soft pink flower petal (Style B) */
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C 34 10 36 28 20 38 C 4 28 6 10 20 2 Z" fill="#f4a6b8"/><path d="M20 6 C 20 16 20 26 20 36" stroke="#e8788f" stroke-width="1.4" fill="none"/></svg>';
+    }
+    if (kind === 1) {
+      /* eighth note in warm champagne gold */
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#d8b96a" stroke="#d8b96a" stroke-width="2" stroke-linecap="round"><ellipse cx="14" cy="31" rx="6" ry="4.4" stroke="none" transform="rotate(-20 14 31)"/><path d="M19.5 30 V7 C22 14 30 15 29 23" fill="none"/></g></svg>';
+    }
+    if (kind === 2) {
+      /* botanical green leaf (Style B) */
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 C 2 14 16 3 36 4 C 37 24 24 37 4 36 Z" fill="#4f9a76"/><path d="M6 34 C 14 24 24 14 33 7" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/></svg>';
+    }
+    if (kind === 3) {
+      /* beamed note pair in soft rose */
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#e48ca3" stroke="#e48ca3" stroke-width="2" stroke-linecap="round"><ellipse cx="9" cy="31" rx="5.2" ry="3.8" stroke="none" transform="rotate(-20 9 31)"/><ellipse cx="28" cy="27" rx="5.2" ry="3.8" stroke="none" transform="rotate(-20 28 27)"/><path d="M13.6 30 V9 L32.6 5 V26 M13.6 13 L32.6 9" fill="none"/></g></svg>';
+    }
+    if (kind === 4) {
+      /* quarter note in warm silver */
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#b5bcc2" stroke="#b5bcc2" stroke-width="2" stroke-linecap="round"><ellipse cx="17" cy="31" rx="6.4" ry="4.6" stroke="none" transform="rotate(-20 17 31)"/><path d="M22.6 30 V6" fill="none"/></g></svg>';
+    }
+    /* white blossom petal with pink outline */
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 C 31 9 33 25 20 36 C 7 25 9 9 20 3 Z" fill="#ffffff" stroke="#f4a6b8" stroke-width="2"/></svg>';
   }
 
   if (!prefersReduced) {
     var layer = document.createElement("div");
     layer.className = "petals";
     layer.setAttribute("aria-hidden", "true");
-    var count = window.innerWidth < 700 ? 8 : 11;
+    var count = window.innerWidth < 700 ? 10 : 14;
     for (var i = 0; i < count; i++) {
       var p = document.createElement("span");
       p.className = "petal";
@@ -185,12 +195,12 @@
         return a + Math.random() * (b - a);
       };
       p.style.setProperty("--x", rnd(0, 96).toFixed(1) + "%");
-      p.style.setProperty("--s", rnd(22, 35).toFixed(0) + "px");
-      p.style.setProperty("--t", rnd(28, 44).toFixed(1) + "s");
-      p.style.setProperty("--dl", (-rnd(0, 44)).toFixed(1) + "s");
-      p.style.setProperty("--r", rnd(5, 8).toFixed(1) + "s");
+      p.style.setProperty("--s", rnd(22, 36).toFixed(0) + "px");
+      p.style.setProperty("--t", rnd(24, 38).toFixed(1) + "s");
+      p.style.setProperty("--dl", (-rnd(0, 38)).toFixed(1) + "s");
+      p.style.setProperty("--r", rnd(4.5, 7.5).toFixed(1) + "s");
       p.style.setProperty("--sway", rnd(-90, 110).toFixed(0) + "px");
-      p.innerHTML = petalSvg(i % 3, i % 4 === 1);
+      p.innerHTML = petalSvg(i % 6);
       layer.appendChild(p);
     }
     var hero = document.querySelector(".hero");

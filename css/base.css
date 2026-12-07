@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base — reset, typography, mortex texture, accessibility
+   Base — reset, typography, soft textured surfaces, accessibility
    ========================================================================== */
 
 *,
@@ -12,7 +12,7 @@ html {
   font-size: 100%;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--bg-mortex-ink);
+  background-color: var(--bg-white);
   overflow-x: clip;
 }
 
@@ -29,7 +29,9 @@ body {
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.95;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  line-break: strict;
+  overflow-wrap: break-word;
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -56,6 +58,7 @@ a {
 
 p {
   margin: 0 0 1.2em;
+  line-break: strict;
 }
 
 p:last-child {
@@ -68,9 +71,15 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-jp);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  line-height: 1.48;
+  letter-spacing: 0.04em;
+  line-break: strict;
+}
+
+/* Phrase chunk helper — prevents awkward mid-word line breaks in Japanese headings */
+.ib {
+  display: inline-block;
 }
 
 ul,
@@ -96,9 +105,9 @@ address {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink-primary);
+  outline: 3px solid var(--accent-flower);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
 ::selection {
@@ -123,33 +132,37 @@ address {
   padding-block: var(--section-pad-y);
 }
 
-/* Mortex (dark) — real mortex photo under a soft charcoal veil; used only for CTA / footer / drawer */
+/* Warm charcoal textured band (CTA / footer / drawer) — preserves subtle gray texture without feeling cold */
 .mortex {
   position: relative;
   color: var(--ink-on-dark);
-  background-color: #2a2d30;
+  background-color: #36383b;
   background-image:
-    linear-gradient(150deg, rgba(34, 37, 40, 0.5) 0%, rgba(48, 52, 56, 0.58) 100%),
+    radial-gradient(60% 55% at 15% 15%, rgba(244, 166, 184, 0.14), transparent 68%),
+    radial-gradient(50% 50% at 88% 85%, rgba(143, 201, 174, 0.12), transparent 65%),
+    linear-gradient(150deg, rgba(44, 46, 50, 0.72) 0%, rgba(56, 58, 62, 0.78) 100%),
     url("../assets/images/real-mortex-dark.jpg");
-  background-size: cover;
+  background-size: auto, auto, auto, cover;
   background-position: center;
   isolation: isolate;
 }
 
-/* Mist — soft, hazy light-gray mortex: blurred cement clouds + fine grain over a pale base (no portrait, no flat fill) */
+/* Mist — bright warm-white surface with soft luminous glow and gentle texture */
 .mist {
   position: relative;
   color: var(--ink-primary);
   --surface-ink: var(--ink-primary);
   --surface-ink-soft: var(--ink-secondary);
-  --surface-line: rgba(31, 35, 38, 0.18);
-  --surface-card: rgba(255, 255, 255, 0.62);
-  background-color: #eceded;
+  --surface-line: rgba(38, 36, 35, 0.12);
+  --surface-card: rgba(255, 255, 255, 0.88);
+  background-color: #faf8f6;
   background-image:
-    radial-gradient(60% 55% at 18% 8%, rgba(255, 255, 255, 0.85), transparent 72%),
-    radial-gradient(55% 50% at 92% 88%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(60% 55% at 16% 10%, rgba(255, 255, 255, 0.94), transparent 72%),
+    radial-gradient(48% 44% at 86% 24%, rgba(244, 166, 184, 0.16), transparent 70%),
+    radial-gradient(50% 48% at 14% 88%, rgba(143, 201, 174, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(252, 249, 246, 0.78)),
     url("../assets/images/mist-cloud.jpg");
-  background-size: auto, auto, 100% 100%;
+  background-size: auto, auto, auto, auto, 100% 100%;
   isolation: isolate;
 }
 
@@ -159,18 +172,20 @@ address {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.2;
+  opacity: 0.08;
   mix-blend-mode: multiply;
   background-image: url("../assets/images/mist-grain.jpg");
 }
 
 .mortex-light {
   position: relative;
-  background-color: #eff0f0;
+  background-color: #faf8f6;
   background-image:
-    radial-gradient(60% 50% at 80% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(62% 52% at 82% 8%, rgba(255, 255, 255, 0.95), transparent 72%),
+    radial-gradient(48% 48% at 12% 90%, rgba(244, 166, 184, 0.12), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(249, 246, 243, 0.82)),
     url("../assets/images/mist-cloud.jpg");
-  background-size: auto, 100% 100%;
+  background-size: auto, auto, auto, 100% 100%;
   isolation: isolate;
 }
 
@@ -180,11 +195,10 @@ address {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.07;
   mix-blend-mode: multiply;
   background-image: url("../assets/images/mist-grain.jpg");
 }
-
 
 /* Silver shimmering text */
 .silver-text {
@@ -221,10 +235,10 @@ address {
   left: 12px;
   top: -80px;
   z-index: var(--z-skip);
-  background: var(--ink-primary);
+  background: var(--accent-leaf);
   color: #fff;
   padding: 12px 20px;
-  border-radius: 8px;
+  border-radius: 999px;
   transition: top 0.2s;
 }
 
