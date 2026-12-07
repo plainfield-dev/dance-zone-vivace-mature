@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/tokens.css?v=c11">
   <link rel="stylesheet" href="./css/base.css?v=c11">
   <link rel="stylesheet" href="./css/components.css?v=c11">
-  <link rel="stylesheet" href="./css/pages.css?v=c11">
+  <link rel="stylesheet" href="./css/pages.css?v=c12">
 </head>
 <body data-page="index">
   <div class="opening-curtain" id="opening-curtain" role="presentation">
@@ -160,31 +160,31 @@
           <p class="section-lead">「私にもできるかな？」という最初の一歩から、音楽に乗って楽しむ毎日、そしてパーティーで輝く時間へ。ご自分のペースでゆっくりステップを重ねていけます。</p>
         </div>
         <div class="become-steps">
-          <article class="card become-card" data-reveal="up">
+          <article id="become-1" class="card become-card" data-reveal="up">
             <div class="become-img"><img src="./assets/images/reason-beginner.jpg" width="1000" height="712" alt="初めての体験レッスンで講師と手を取り合う様子" loading="lazy"></div>
             <div class="become-body">
               <div class="become-head"><span class="become-no">01</span><span class="become-phase">初めての体験</span></div>
               <h3 class="become-title"><span class="ib">まずは40分の</span><span class="ib">無料体験から</span></h3>
               <p class="become-text">動きやすい普段着でお気軽に。簡単なパーティーダンス（ブルース・ジルバ）を、マンツーマンでゆっくり体験していただけます。室内履き・スカートの無料レンタルもあるので安心です。</p>
-              <span class="become-fact">40分マンツーマン体験・無料</span>
+              <a class="become-fact become-link" href="./lesson.html#trial" data-return="become-1">40分マンツーマン体験・無料<span class="become-chev" aria-hidden="true">›</span></a>
             </div>
           </article>
-          <article class="card become-card" data-reveal="up" style="--d:120">
+          <article id="become-2" class="card become-card" data-reveal="up" style="--d:120">
             <div class="become-img"><img src="./assets/images/real-group-smile.jpg" width="1200" height="800" alt="グループクラスでみんなで笑顔で踊る様子" loading="lazy"></div>
             <div class="become-body">
               <div class="become-head"><span class="become-no">02</span><span class="become-phase">踊れる楽しさ</span></div>
               <h3 class="become-title"><span class="ib">みんなで踊る</span><span class="ib">楽しさへ</span></h3>
               <p class="become-text">入門コース（25分 2,250円）や初心者コース（25分 2,700円）で基本のリズムに慣れたら、グループクラス（1回 1,500円〜）で仲間と一緒に踊る時間もどんどん楽しくなります。</p>
-              <span class="become-fact">入門・初心者コース ／ グループクラス</span>
+              <a class="become-fact become-link" href="./lesson.html#courses" data-return="become-2">入門・初心者コース ／ グループクラス<span class="become-chev" aria-hidden="true">›</span></a>
             </div>
           </article>
-          <article class="card become-card" data-reveal="up" style="--d:240">
+          <article id="become-3" class="card become-card" data-reveal="up" style="--d:240">
             <div class="become-img"><img src="./assets/images/reason-party.jpg" width="1000" height="696" alt="パーティーや発表会で楽しく踊る姿" loading="lazy"></div>
             <div class="become-body">
               <div class="become-head"><span class="become-no">03</span><span class="become-phase">パーティーで踊る姿</span></div>
               <h3 class="become-title"><span class="ib">ホームパーティーや</span><span class="ib">発表会で輝く時間</span></h3>
               <p class="become-text">おしゃれな空間で美味しいドリンクや軽食を楽しみながら、ダンス仲間たちと最高の時間を過ごせます。不定期のホームパーティーやイベント・発表会で、踊る喜びがさらに広がります。</p>
-              <span class="become-fact">ホームパーティー ／ イベント・発表会</span>
+              <a class="become-fact become-link" href="./events.html" data-return="become-3">ホームパーティー ／ イベント・発表会<span class="become-chev" aria-hidden="true">›</span></a>
             </div>
           </article>
         </div>
@@ -448,6 +448,7 @@
   </div>
 
   <script src="./js/main.js?v=c11"></script>
-  <script src="./js/sound.js?v=c12"></script>
+  <script src="./js/back.js?v=1"></script>
+  <script src="./js/sound.js?v=c13"></script>
 </body>
 </html>

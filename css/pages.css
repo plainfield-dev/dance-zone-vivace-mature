@@ -2236,3 +2236,44 @@ img.flower-cut {
     width: 38%;
   }
 }
+
+/* ---------- Step links (become) & back button ---------- */
+a.become-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.become-chev { font-size: 1.3em; line-height: 1; transition: transform 0.2s ease; }
+a.become-link:hover, a.become-link:focus-visible { background: var(--accent-flower); color: #fff; box-shadow: 0 6px 16px rgba(194, 63, 95, 0.25); }
+a.become-link:hover .become-chev { transform: translateX(3px); }
+a.become-link:active { transform: scale(0.96); }
+a.become-link:focus-visible, a.back-btn:focus-visible { outline: 3px solid var(--accent-flower); outline-offset: 2px; }
+#trial, #courses, .become-card { scroll-margin-top: 90px; }
+
+a.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  min-width: 48px;
+  margin-bottom: 18px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-flower);
+  border: 2px solid var(--accent-flower);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+a.back-btn:hover { background: var(--accent-flower); color: #fff; }
+a.back-btn:active { transform: scale(0.95); }
