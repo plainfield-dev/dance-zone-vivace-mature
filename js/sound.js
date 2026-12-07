@@ -1,17 +1,27 @@
 /* ==========================================================================
-   Percussion UI Sound — Dance zone VIVACE (Style C)
+   Percussion UI Sound + Gentle Cha-Cha BGM — Dance zone VIVACE (Style C)
    Shared across all 4 pages (index / lesson / events / access).
-   100% Web Audio API synthesis (no external audio files).
-   Warm, gentle ballroom / Latin percussion one-shots (<= 0.5s).
+   - Button sounds: 100% Web Audio API synthesis (no external files, <= 0.5s).
+   - BGM: owner's compressed seamless Cha-Cha loop (./assets/audio/bgm-chacha-loop.mp3),
+     lazy-loaded after page load / on first tap, ultra-quiet GainNode volume with
+     smooth fade-in (works reliably on iOS Safari where audio.volume is read-only).
    ========================================================================== */
 
 (function () {
   "use strict";
 
   var STORAGE_KEY = "vivace_sound_enabled";
-  var MASTER_VOLUME = 0.23; // Modest, refined volume (never startling)
+  var MASTER_VOLUME = 0.23; // Modest, refined percussion volume
   var MASTER_LOWPASS_HZ = 3600; // Softly rounds off any sharp high frequencies
   var MIN_TRIGGER_GAP_MS = 35;
+
+  // BGM configuration (whisper-soft, well below button percussion)
+  var BGM_SRC = "./assets/audio/bgm-chacha-loop.mp3";
+  var BGM_VOLUME = 0.06; // ~ -40 dBFS RMS continuous (well below percussion hits)
+  var BGM_LOWPASS_HZ = 6500; // Warm, non-fatiguing background timbre
+  var BGM_FADE_IN_SEC = 1.8;
+  var BGM_FADE_OUT_SEC = 0.22;
+  var BGM_EXACT_LOOP_SEC = 31.534; // 16-bar beat-aligned crossfaded loop length
 
   var ctx = null;
   var masterBus = null;
@@ -19,6 +29,22 @@
   var unlocked = false;
   var lastTriggerAt = 0;
   var enabled = loadEnabled();
+
+  // BGM state
+  var bgmArrayBufferPromise = null;
+  var bgmBuffer = null;
+  var bgmDecodePromise = null;
+  var bgmLoopStart = 0;
+  var bgmLoopEnd = BGM_EXACT_LOOP_SEC;
+  var bgmSource = null;
+  var bgmGain = null;
+  var bgmLowpass = null;
+  var bgmPlaying = false;
+  var bgmWanted = false;
+  var bgmStartedAt = 0;
+  var bgmOffset = 0;
+  var bgmStopTimer = null;
+  var bgmPausedByHide = false;
 
   /* 1. Persistence (default ON; remembers OFF in localStorage) ------------ */
   function loadEnabled() {
@@ -71,7 +97,7 @@
       return null;
     }
 
-    // Master bus: inputGain -> warm lowpass -> gentle limiter -> destination
+    // Percussion master bus: gain -> warm lowpass -> gentle limiter -> destination
     var gain = ctx.createGain();
     gain.gain.value = MASTER_VOLUME;
 
@@ -93,6 +119,18 @@
 
     masterBus = gain;
     noiseBuffer = buildNoiseBuffer(ctx);
+
+    // Dedicated BGM bus: bgmGain -> warm gentle lowpass -> destination
+    bgmLowpass = ctx.createBiquadFilter();
+    bgmLowpass.type = "lowpass";
+    bgmLowpass.frequency.value = BGM_LOWPASS_HZ;
+    bgmLowpass.Q.value = 0.5;
+    bgmLowpass.connect(ctx.destination);
+
+    bgmGain = ctx.createGain();
+    bgmGain.gain.value = 0.0001;
+    bgmGain.connect(bgmLowpass);
+
     return ctx;
   }
 
@@ -134,20 +172,277 @@
     /* will lazily create on first gesture */
   }
 
-  // Warm up on the very first touch / pointer / key gesture anywhere on page
-  function onFirstGesture() {
-    warmUp();
+  /* 3. BGM lazy loading, gapless loop & fade-in/out ----------------------- */
+  function fetchBgmBytes() {
+    if (bgmArrayBufferPromise) return bgmArrayBufferPromise;
+    if (typeof window.fetch !== "function") return null;
+    bgmArrayBufferPromise = window
+      .fetch(BGM_SRC, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("BGM HTTP " + res.status);
+        return res.arrayBuffer();
+      })
+      .catch(function () {
+        bgmArrayBufferPromise = null;
+        return null;
+      });
+    return bgmArrayBufferPromise;
   }
-  window.addEventListener("touchstart", onFirstGesture, { capture: true, passive: true });
-  window.addEventListener("pointerdown", onFirstGesture, { capture: true, passive: true });
-  window.addEventListener("keydown", onFirstGesture, { capture: true, passive: true });
+
+  function computeGaplessBounds(buffer) {
+    var dur = buffer.duration;
+    if (dur <= BGM_EXACT_LOOP_SEC + 0.008) {
+      return { start: 0, end: dur };
+    }
+    // If decoder retained LAME encoder delay padding, trim exact leading pad
+    var data = buffer.getChannelData(0);
+    var maxScan = Math.min(data.length, Math.floor(buffer.sampleRate * 0.045));
+    var firstActive = 0;
+    for (var i = 0; i < maxScan; i++) {
+      if (Math.abs(data[i]) > 0.0008) {
+        firstActive = i;
+        break;
+      }
+    }
+    var start = firstActive / buffer.sampleRate;
+    var end = Math.min(dur, start + BGM_EXACT_LOOP_SEC);
+    return { start: start, end: end };
+  }
+
+  function loadBgmBuffer() {
+    if (bgmBuffer) return Promise.resolve(bgmBuffer);
+    if (bgmDecodePromise) return bgmDecodePromise;
+
+    var audioCtx = ensureContext();
+    var bytesPromise = fetchBgmBytes();
+    if (!audioCtx || !bytesPromise) return Promise.resolve(null);
+
+    bgmDecodePromise = bytesPromise
+      .then(function (arrayBuf) {
+        if (!arrayBuf) return null;
+        // Slice to guard against detached buffer if re-decoded
+        var copy = arrayBuf.slice(0);
+        return new Promise(function (resolve) {
+          var settled = false;
+          var done = function (decoded) {
+            if (settled) return;
+            settled = true;
+            resolve(decoded || null);
+          };
+          try {
+            var p = audioCtx.decodeAudioData(copy, done, function () {
+              done(null);
+            });
+            if (p && typeof p.then === "function") {
+              p.then(done, function () {
+                done(null);
+              });
+            }
+          } catch (e) {
+            done(null);
+          }
+        });
+      })
+      .then(function (decoded) {
+        if (decoded) {
+          bgmBuffer = decoded;
+          var bounds = computeGaplessBounds(decoded);
+          bgmLoopStart = bounds.start;
+          bgmLoopEnd = bounds.end;
+        } else {
+          bgmDecodePromise = null;
+        }
+        return bgmBuffer;
+      });
+
+    return bgmDecodePromise;
+  }
+
+  function startBgmNode() {
+    if (!enabled || !bgmWanted || bgmPlaying || !bgmBuffer) return false;
+    var audioCtx = ensureContext();
+    if (!audioCtx || !bgmGain) return false;
+
+    if (bgmStopTimer) {
+      window.clearTimeout(bgmStopTimer);
+      bgmStopTimer = null;
+    }
+
+    // Tear down any lingering previous node safely
+    if (bgmSource) {
+      try {
+        bgmSource.stop();
+        bgmSource.disconnect();
+      } catch (e) {
+        /* ignore */
+      }
+      bgmSource = null;
+    }
+
+    var loopLen = Math.max(0.1, bgmLoopEnd - bgmLoopStart);
+    var offsetInLoop = bgmOffset % loopLen;
+    if (offsetInLoop < 0) offsetInLoop = 0;
+
+    var src = audioCtx.createBufferSource();
+    src.buffer = bgmBuffer;
+    src.loop = true;
+    src.loopStart = bgmLoopStart;
+    src.loopEnd = bgmLoopEnd;
+    src.connect(bgmGain);
+
+    var now = audioCtx.currentTime;
+    try {
+      bgmGain.gain.cancelScheduledValues(now);
+      bgmGain.gain.setValueAtTime(0.0001, now);
+      bgmGain.gain.linearRampToValueAtTime(BGM_VOLUME, now + BGM_FADE_IN_SEC);
+      src.start(now, bgmLoopStart + offsetInLoop);
+    } catch (e) {
+      return false;
+    }
+
+    bgmSource = src;
+    bgmPlaying = true;
+    bgmStartedAt = now;
+    return true;
+  }
+
+  function requestStartBgm() {
+    if (!enabled) return false;
+    bgmWanted = true;
+    if (bgmPlaying) return true;
+
+    var audioCtx = warmUp();
+    if (!audioCtx) return false;
+
+    if (bgmBuffer) {
+      return startBgmNode();
+    }
+
+    var p = loadBgmBuffer();
+    if (p && typeof p.then === "function") {
+      p.then(function (decoded) {
+        if (decoded && enabled && bgmWanted && !bgmPlaying && !document.hidden) {
+          startBgmNode();
+        }
+      });
+    }
+    return true;
+  }
+
+  function stopBgm(immediate) {
+    bgmWanted = false;
+    if (bgmStopTimer) {
+      window.clearTimeout(bgmStopTimer);
+      bgmStopTimer = null;
+    }
+
+    if (!bgmPlaying || !bgmSource) {
+      bgmPlaying = false;
+      return;
+    }
+
+    var audioCtx = ctx;
+    var nodeToStop = bgmSource;
+    bgmSource = null;
+    bgmPlaying = false;
+
+    var loopLen = Math.max(0.1, bgmLoopEnd - bgmLoopStart);
+    if (audioCtx) {
+      var elapsed = Math.max(0, audioCtx.currentTime - bgmStartedAt);
+      bgmOffset = (bgmOffset + elapsed) % loopLen;
+    }
+
+    if (immediate || !audioCtx || !bgmGain) {
+      try {
+        nodeToStop.stop();
+        nodeToStop.disconnect();
+      } catch (e) {
+        /* ignore */
+      }
+      return;
+    }
+
+    var now = audioCtx.currentTime;
+    try {
+      bgmGain.gain.cancelScheduledValues(now);
+      bgmGain.gain.setValueAtTime(Math.max(0.0001, bgmGain.gain.value), now);
+      bgmGain.gain.linearRampToValueAtTime(0.0001, now + BGM_FADE_OUT_SEC);
+    } catch (e) {
+      /* ignore */
+    }
+
+    bgmStopTimer = window.setTimeout(function () {
+      bgmStopTimer = null;
+      try {
+        nodeToStop.stop();
+        nodeToStop.disconnect();
+      } catch (e) {
+        /* ignore */
+      }
+    }, Math.round((BGM_FADE_OUT_SEC + 0.04) * 1000));
+  }
+
+  // Idle lazy prefetch ONLY after full page load, only if sound is ON & not Save-Data
+  function scheduleIdlePrefetch() {
+    if (!enabled) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    var run = function () {
+      if (enabled && !bgmBuffer) {
+        loadBgmBuffer();
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      window.setTimeout(run, 1500);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    scheduleIdlePrefetch();
+  } else {
+    window.addEventListener("load", scheduleIdlePrefetch, { once: true });
+  }
+
+  // Gesture hook: unlock AudioContext immediately & start BGM on first non-toggle tap
+  function isToggleTarget(target) {
+    return !!(target && typeof target.closest === "function" && target.closest("[data-sound-toggle]"));
+  }
+
+  function onUserGesture(e) {
+    warmUp();
+    // Never start BGM from the ON/OFF button itself (ON resumes on the NEXT tap)
+    if (isToggleTarget(e.target)) return;
+    if (e.type === "pointerdown" && e.pointerType === "mouse" && e.button !== 0) return;
+    if (enabled && !bgmPlaying) {
+      requestStartBgm();
+    }
+  }
+
+  window.addEventListener("touchstart", onUserGesture, { capture: true, passive: true });
+  window.addEventListener("pointerdown", onUserGesture, { capture: true, passive: true });
+  window.addEventListener("keydown", onUserGesture, { capture: true, passive: true });
+
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && ctx && (ctx.state === "suspended" || ctx.state === "interrupted")) {
-      unlocked = false;
+    if (document.hidden) {
+      if (bgmPlaying) {
+        bgmPausedByHide = true;
+        stopBgm(true);
+      }
+    } else {
+      if (ctx && (ctx.state === "suspended" || ctx.state === "interrupted")) {
+        unlocked = false;
+      }
+      if (bgmPausedByHide && enabled) {
+        bgmPausedByHide = false;
+        if (ctx && ctx.state === "running") {
+          requestStartBgm();
+        }
+      }
     }
   });
 
-  /* 3. Synthesis helpers -------------------------------------------------- */
+  /* 4. Synthesis helpers -------------------------------------------------- */
   function getNoiseBuffer(audioCtx) {
     if (audioCtx === ctx && noiseBuffer) return noiseBuffer;
     return buildNoiseBuffer(audioCtx);
@@ -172,7 +467,7 @@
     return lp;
   }
 
-  /* 4. Ballroom / Latin percussion instruments (all <= 0.4s, soft & warm) - */
+  /* 5. Ballroom / Latin percussion instruments (all <= 0.4s, soft & warm) - */
   var INSTRUMENTS = {
     // クラベス: warm rosewood "tok" (~0.13s)
     claves: function (audioCtx, dest, t) {
@@ -278,7 +573,6 @@
 
     // パンデイロ: warm thumb frame-drum tone + soft jingle whisper (~0.26s)
     pandeiro: function (audioCtx, dest, t) {
-      // 1) Warm skin thumb thump
       var skinLp = makeLowpass(audioCtx, 950, 0.7);
       skinLp.connect(dest);
 
@@ -295,7 +589,6 @@
       body.start(t);
       body.stop(t + 0.25);
 
-      // Soft rim harmonic
       var rim = audioCtx.createOscillator();
       var rg = audioCtx.createGain();
       rim.type = "triangle";
@@ -309,7 +602,6 @@
       rim.start(t);
       rim.stop(t + 0.1);
 
-      // 2) Subtle muffled jingle shimmer
       var jingle = createFilteredNoise(audioCtx, "bandpass", 2850, 1.8);
       var jLp = makeLowpass(audioCtx, 3500, 0.5);
       var jg = audioCtx.createGain();
@@ -340,7 +632,6 @@
       rattle.src.start(t);
       rattle.src.stop(t + 0.21);
 
-      // Gentle dried-gourd resonance
       var gourd = audioCtx.createOscillator();
       var gg = audioCtx.createGain();
       gourd.type = "sine";
@@ -456,7 +747,6 @@
       low.start(t);
       low.stop(t + 0.36);
 
-      // Gentle upper harmonic so mobile speakers convey warmth clearly
       var warm = audioCtx.createOscillator();
       var wg = audioCtx.createGain();
       warm.type = "sine";
@@ -532,7 +822,7 @@
     }
   }
 
-  /* 5. Target resolution (major buttons, links, navigation only) ---------- */
+  /* 6. Target resolution (major buttons, links, navigation only) ---------- */
   function resolveNavInstrument(href) {
     if (!href) return null;
     if (href.indexOf("lesson.html") !== -1) return "bongo";
@@ -591,7 +881,7 @@
     return null;
   }
 
-  // Trigger on pointerdown for zero-latency iPhone tap response
+  // Trigger percussion on pointerdown for zero-latency iPhone tap response
   document.addEventListener(
     "pointerdown",
     function (e) {
@@ -612,7 +902,7 @@
     if (inst) playInstrument(inst);
   });
 
-  /* 6. Small Sound ON/OFF button in header -------------------------------- */
+  /* 7. Small Sound ON/OFF button in header (controls both SFX & BGM) ------ */
   var ICON_ON =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M4.5 9.5h3.8L13 5.5v13l-4.7-4H4.5z" fill="currentColor"/>' +
@@ -632,7 +922,7 @@
     toggleBtn.setAttribute("aria-pressed", String(enabled));
     toggleBtn.setAttribute(
       "aria-label",
-      enabled ? "ボタンの効果音：オン（押すとオフになります）" : "ボタンの効果音：オフ（押すとオンになります）"
+      enabled ? "効果音・BGM：オン（押すとオフになります）" : "効果音・BGM：オフ（押すとオンになります）"
     );
     toggleBtn.classList.toggle("is-muted", !enabled);
     toggleBtn.innerHTML =
@@ -644,6 +934,22 @@
       "</span>";
   }
 
+  function applyEnabledState(nextState) {
+    enabled = !!nextState;
+    saveEnabled(enabled);
+    if (!enabled) {
+      bgmPausedByHide = false;
+      stopBgm(false);
+    } else {
+      // Do NOT start BGM immediately on toggle click; next user tap will resume it.
+      // Quietly warm buffer in background so the next tap starts immediately.
+      if (!bgmBuffer && !(navigator.connection && navigator.connection.saveData)) {
+        loadBgmBuffer();
+      }
+    }
+    renderToggle();
+  }
+
   function mountToggle() {
     var headerInner = document.querySelector(".header-inner");
     if (!headerInner || headerInner.querySelector("[data-sound-toggle]")) return;
@@ -652,11 +958,9 @@
     btn.type = "button";
     btn.className = "sound-toggle";
     btn.setAttribute("data-sound-toggle", "");
-    btn.title = "ボタン効果音のON / OFF";
+    btn.title = "効果音・BGMのON / OFF";
     btn.addEventListener("click", function () {
-      enabled = !enabled;
-      saveEnabled(enabled);
-      renderToggle();
+      applyEnabledState(!enabled);
       // Intentionally silent: ON/OFF button never plays a sound
     });
 
@@ -679,7 +983,12 @@
 
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY) {
-      enabled = e.newValue !== "off";
+      var next = e.newValue !== "off";
+      enabled = next;
+      if (!enabled) {
+        bgmPausedByHide = false;
+        stopBgm(false);
+      }
       renderToggle();
     }
   });
@@ -690,13 +999,30 @@
     isEnabled: function () {
       return enabled;
     },
-    setEnabled: function (state) {
-      enabled = !!state;
-      saveEnabled(enabled);
-      renderToggle();
-    },
+    setEnabled: applyEnabledState,
     play: playInstrument,
     resolveInstrument: resolveInstrument,
-    synthMap: INSTRUMENTS
+    synthMap: INSTRUMENTS,
+    bgm: {
+      src: BGM_SRC,
+      targetVolume: BGM_VOLUME,
+      fadeInSec: BGM_FADE_IN_SEC,
+      isPlaying: function () {
+        return bgmPlaying;
+      },
+      isLoaded: function () {
+        return !!bgmBuffer;
+      },
+      getLoopBounds: function () {
+        return {
+          start: bgmLoopStart,
+          end: bgmLoopEnd,
+          duration: bgmBuffer ? bgmBuffer.duration : 0
+        };
+      },
+      start: requestStartBgm,
+      stop: stopBgm,
+      load: loadBgmBuffer
+    }
   };
 })();
