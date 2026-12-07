@@ -1,121 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" role="img" aria-labelledby="t d">
-  <title id="t">JR大久保駅からDance zone VIVACEまでの道順マップ（駅前の大通り経由・約110m）</title>
-  <desc id="d">JR大久保駅からDance zone VIVACE（水田ビル3F）までの徒歩ルート略図。北口を出て駅前の大通りを東へ約28mまっすぐ進み、右折（約8m）のあとすぐ左折して北へ約57m直進。駅前の大通りを西へ約13m進むと前方左側に水田ビル3Fがあります。地図には方位（東西南北）と、目印のコンビニ3店（セブン-イレブン ハートイン、ローソン、ファミリーマート）を載せています。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 610" role="img" aria-labelledby="map-t map-d">
+  <title id="map-t">JR大久保駅からDance zone VIVACEまでの道順マップ（約110m）</title>
+  <desc id="map-d">JR大久保駅の北口を出て、駅前の大通りを北東へ約28m進み、右折して南東へ約8m、すぐ左折して北東へ約57m進みます。突き当たりの北西から南東へ走る斜めの道路で左折し、北西へ約16m進むと左側に水田ビル3Fがあります。北が上、東が右。目印のコンビニはセブン-イレブン ハートイン、ローソン、ファミリーマートです。</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 18 18" refX="13" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M2 2.5 L15 9 L2 15.5 Q4.5 9 2 2.5 Z" fill="#c23f5f"/>
+    <marker id="map-arrow" viewBox="0 0 18 18" refX="12" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2 L16 9 L2 16 Q5 9 2 2 Z" fill="#c23f5f"/>
     </marker>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2b2624" flood-opacity="0.1"/>
-    </filter>
   </defs>
-
-  <!-- Soft warm background -->
-  <rect width="680" height="480" rx="28" fill="#f7f4f0"/>
-
-  <!-- Subtle city blocks -->
-  <rect x="34" y="34" width="290" height="86" rx="20" fill="#efeae4"/>
-  <rect x="380" y="34" width="266" height="86" rx="20" fill="#efeae4"/>
-  <rect x="34" y="180" width="276" height="162" rx="20" fill="#efeae4"/>
-  <rect x="380" y="180" width="266" height="162" rx="20" fill="#efeae4"/>
-
-  <!-- Compass: N/E/S/W (north is up, east is right) -->
-  <g transform="translate(612 80)">
-    <circle r="44" fill="#ffffff" stroke="#dfd8cf" stroke-width="1.5"/>
-    <path d="M0 -16 L7 0 L0 -4 L-7 0 Z" fill="#c23f5f"/>
-    <path d="M0 16 L7 0 L0 4 L-7 0 Z" fill="#b9b1a8"/>
-    <path d="M-16 0 H16" stroke="#b9b1a8" stroke-width="1.5"/>
-    <text y="-23" text-anchor="middle" font-size="23" font-weight="700" fill="#c23f5f" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">北</text>
-    <text x="29" y="8" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">東</text>
-    <text y="40" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">南</text>
-    <text x="-29" y="8" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">西</text>
+  <rect width="420" height="610" rx="24" fill="#f7f4f0"/>
+  <!-- Roads (white). All NE-SW roads satisfy x+y=const, NW-SE roads x-y=const. -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 520 L204 441 L227 464 L388 303" stroke-width="30"/>
+    <path d="M100 14 L420 334" stroke-width="30"/>
   </g>
-
-  <!-- Roads -->
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Main road (West-East) -->
-    <path d="M34 150 H646" stroke-width="46"/>
-    <!-- Northbound road from station toward main road -->
-    <path d="M352 380 V150" stroke-width="42"/>
-    <!-- Station front northeast path -->
-    <path d="M180 404 L298 378 H352" stroke-width="38"/>
-  </g>
-
-  <!-- Subtle center dashes -->
   <g fill="none" stroke="#ded7ce" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round">
-    <path d="M34 150 H646"/>
-    <path d="M352 380 V150"/>
+    <path d="M125 520 L204 441 L227 464 L388 303"/>
+    <path d="M100 14 L420 334"/>
   </g>
-
-  <!-- Road label: main road -->
-  <rect x="396" y="131" width="216" height="38" rx="17" fill="#eef6f2" stroke="#8fc9ae" stroke-width="1.5"/>
-  <text x="502" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#2f6a52" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">駅前の大通り</text>
-
-  <!-- Walking route line with clear directional arrows -->
-  <g fill="none" stroke="#c23f5f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- (1) Northeast ~28m -> (2) Right ~8m -->
-    <path d="M214 396 L296 378 H334" marker-end="url(#arrow)"/>
-    <!-- (3) Left, north ~57m -->
-    <path d="M352 365 V168" marker-end="url(#arrow)"/>
-    <!-- (4) Left into main road ~13m -> Goal on front-left -->
-    <path d="M339 150 H258 V179" marker-end="url(#arrow)"/>
+  <!-- Road labels -->
+  <text x="150" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#7b746d" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" transform="rotate(45 150 64)">斜めの道路</text>
+  <text x="187" y="494" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6a52" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" transform="rotate(-45 187 494)">駅前の大通り</text>
+  <!-- Route -->
+  <path d="M125 520 L204 441 L227 464 L388 303 L343 258" fill="none" stroke="#c23f5f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#map-arrow)"/>
+  <g fill="#fff" stroke="#c23f5f" stroke-width="4">
+    <circle cx="204" cy="441" r="8"/><circle cx="227" cy="464" r="8"/><circle cx="388" cy="303" r="8"/>
   </g>
-
-  <!-- Turn nodes -->
-  <circle cx="352" cy="378" r="12" fill="#ffffff" stroke="#c23f5f" stroke-width="4"/>
-  <circle cx="352" cy="150" r="12" fill="#ffffff" stroke="#c23f5f" stroke-width="4"/>
-
-  <!-- Start: JR Okubo Station -->
-  <g filter="url(#cardShadow)">
-    <rect x="30" y="360" width="194" height="84" rx="22" fill="#2f6a52"/>
-    <text x="127" y="396" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">JR大久保駅</text>
-    <text x="127" y="424" text-anchor="middle" font-size="17" font-weight="500" fill="#e6f2ec" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">北側よりスタート</text>
+  <!-- Step length labels -->
+  <rect x="8" y="392" width="152" height="38" rx="19" fill="#fff" stroke="#c23f5f" stroke-width="2"/><circle cx="27" cy="411" r="13" fill="#c23f5f"/><text x="27" y="417.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >1</text><text x="47" y="418" text-anchor="start" font-size="20" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >北東へ28m</text>
+  <rect x="8" y="446" width="128" height="38" rx="19" fill="#fff" stroke="#c23f5f" stroke-width="2"/><circle cx="27" cy="465" r="13" fill="#c23f5f"/><text x="27" y="471.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >2</text><text x="47" y="472" text-anchor="start" font-size="20" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >右折8m</text>
+  <rect x="8" y="338" width="152" height="38" rx="19" fill="#fff" stroke="#c23f5f" stroke-width="2"/><circle cx="27" cy="357" r="13" fill="#c23f5f"/><text x="27" y="363.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >3</text><text x="47" y="364" text-anchor="start" font-size="20" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >北東へ57m</text>
+  <rect x="268" y="150" width="142" height="38" rx="19" fill="#fff" stroke="#c23f5f" stroke-width="2"/><circle cx="287" cy="169" r="13" fill="#c23f5f"/><text x="287" y="175.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >4</text><text x="307" y="176" text-anchor="start" font-size="20" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >左折16m</text>
+  <!-- Goal -->
+  <rect x="40" y="188" width="212" height="72" rx="20" fill="#c23f5f"/>
+  <text x="146" y="217" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >Dance zone VIVACE</text>
+  <text x="146" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#fff4f6" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >水田ビル 3F（左側）</text>
+  <path d="M252 232 L333 252" stroke="#c23f5f" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <!-- Convenience stores -->
+  <rect x="8" y="266" width="220" height="50" rx="16" fill="#fff" stroke="#1c9a5a" stroke-width="2.5"/><circle cx="24" cy="291" r="7" fill="#1c9a5a"/><text x="38" y="290" text-anchor="start" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >ファミリーマート</text><text x="38" y="309" text-anchor="start" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >JR大久保駅北店</text>
+  <rect x="258" y="494" width="154" height="50" rx="16" fill="#fff" stroke="#2a63b8" stroke-width="2.5"/><circle cx="274" cy="519" r="7" fill="#2a63b8"/><text x="288" y="518" text-anchor="start" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >ローソン</text><text x="288" y="537" text-anchor="start" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >大久保駅北口店</text>
+  <rect x="162" y="552" width="214" height="50" rx="16" fill="#fff" stroke="#e0662a" stroke-width="2.5"/><circle cx="178" cy="577" r="7" fill="#e0662a"/><text x="192" y="576" text-anchor="start" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >セブン-イレブン</text><text x="192" y="595" text-anchor="start" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >ハートイン北口店</text>
+  <!-- Station -->
+  <rect x="8" y="534" width="142" height="62" rx="18" fill="#2f6a52"/>
+  <text x="79" y="562" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >JR大久保駅</text>
+  <text x="79" y="585" text-anchor="middle" font-size="16" font-weight="500" fill="#e6f2ec" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >北口スタート</text>
+  <!-- Compass: north up, east right -->
+  <g transform="translate(360 66)">
+    <circle r="46" fill="#fff" stroke="#dfd8cf" stroke-width="1.5"/>
+    <path d="M0 -16 L7 0 L0 -4 L-7 0 Z" fill="#c23f5f"/><path d="M0 16 L7 0 L0 4 L-7 0 Z" fill="#b9b1a8"/>
+    <text x="0" y="-25" text-anchor="middle" font-size="23" font-weight="700" fill="#c23f5f" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >北</text><text x="31" y="8" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >東</text><text x="0" y="41" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >南</text><text x="-31" y="8" text-anchor="middle" font-size="23" font-weight="700" fill="#3f3a36" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" >西</text>
   </g>
-
-  <!-- Step 1 & 2 callout -->
-  <g filter="url(#cardShadow)">
-    <rect x="378" y="348" width="268" height="56" rx="29" fill="#ffffff"/>
-    <text x="512" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">① 東へ約28m → 右折(約8m)</text>
-    <text x="512" y="394" text-anchor="middle" font-size="16" font-weight="700" fill="#c23f5f" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">すぐ左折して北へ</text>
-  </g>
-
-  <!-- Step 3 callout -->
-  <g filter="url(#cardShadow)">
-    <rect x="372" y="228" width="256" height="52" rx="26" fill="#ffffff"/>
-    <text x="500" y="261" text-anchor="middle" font-size="21" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">② まっすぐ約57m直進</text>
-  </g>
-
-  <!-- Step 4 callout -->
-  <g filter="url(#cardShadow)">
-    <rect x="282" y="64" width="276" height="52" rx="26" fill="#ffffff"/>
-    <text x="420" y="97" text-anchor="middle" font-size="21" font-weight="700" fill="#c23f5f" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">③ 大通りを西へ（約13m）</text>
-  </g>
-
-  <!-- Goal: Mizuta Bldg 3F (front-left side of main road when heading west) -->
-  <g filter="url(#cardShadow)">
-    <rect x="46" y="186" width="252" height="114" rx="24" fill="#c23f5f"/>
-    <text x="172" y="224" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">Dance zone VIVACE</text>
-    <text x="172" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#fff4f6" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">水田ビル 3F（前方左側）</text>
-    <rect x="66" y="264" width="212" height="24" rx="12" fill="rgba(255,255,255,0.22)"/>
-    <text x="172" y="281" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">駅から約110m・ほぼ平坦</text>
-  </g>
-
-  <!-- Convenience store landmarks (Google Maps verified) -->
-  <g filter="url(#cardShadow)">
-    <rect x="232" y="408" width="204" height="50" rx="16" fill="#ffffff" stroke="#e0662a" stroke-width="2.5"/>
-    <circle cx="248" cy="433" r="7" fill="#e0662a"/>
-    <text x="262" y="432" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">セブン-イレブン</text>
-    <text x="262" y="451" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">ハートイン北口店</text>
-    <rect x="380" y="292" width="176" height="50" rx="16" fill="#ffffff" stroke="#2a63b8" stroke-width="2.5"/>
-    <circle cx="396" cy="317" r="7" fill="#2a63b8"/>
-    <text x="410" y="316" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">ローソン</text>
-    <text x="410" y="335" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">大久保駅北口店</text>
-    <rect x="46" y="60" width="228" height="50" rx="16" fill="#ffffff" stroke="#1c9a5a" stroke-width="2.5"/>
-    <circle cx="62" cy="85" r="7" fill="#1c9a5a"/>
-    <text x="76" y="84" font-size="22" font-weight="700" fill="#23262a" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">ファミリーマート</text>
-    <text x="76" y="103" font-size="15" font-weight="700" fill="#5b5550" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">JR大久保駅北店</text>
-  </g>
-
-  <!-- Footnote -->
-  <text x="646" y="474" text-anchor="end" font-size="15" fill="#6b655f" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">Googleマップ徒歩経路をもとにした略図</text>
 </svg>
