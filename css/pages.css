@@ -1360,3 +1360,67 @@ img.flower-cut {
   padding: 2%;
   background: #fff;
 }
+
+/* ---------- Hanging illustrations (decorative pendulum sway) ---------- */
+.hangers {
+  position: absolute;
+  top: var(--header-height);
+  right: max(24px, calc(50% - 600px + 24px));
+  z-index: 1;
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.hang {
+  width: clamp(40px, 5.2vw, 66px);
+  transform-origin: 50% 0;
+  animation: hangSway var(--dur, 5.6s) ease-in-out var(--dl, 0s) infinite alternate;
+  filter: drop-shadow(0 4px 6px rgba(31, 35, 38, 0.12));
+}
+
+.hang--tux {
+  margin-top: 8px;
+}
+
+.hang--shoes {
+  margin-top: 6px;
+}
+
+.hang svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes hangSway {
+  from {
+    transform: rotate(calc(var(--amp, 5deg) * -1));
+  }
+  to {
+    transform: rotate(var(--amp, 5deg));
+  }
+}
+
+@media (max-width: 720px) {
+  .hangers {
+    right: 6px;
+    gap: 6px;
+  }
+
+  .hang {
+    width: 26px;
+  }
+
+  .hang--tux {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang {
+    animation: none;
+  }
+}
