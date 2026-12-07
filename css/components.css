@@ -49,8 +49,14 @@
 }
 
 .brand-mark {
-  width: 40px;
+  width: auto;
   height: 40px;
+  flex: none;
+}
+
+.footer-mark {
+  width: auto;
+  height: 44px;
   flex: none;
 }
 
@@ -835,9 +841,7 @@
   background: #ffffff;
 }
 
-.site-header--overlay:not(.is-scrolled) .brand-mark {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
-}
+
 
 /* Petals: slightly translucent so they never hide text */
 .petal {
@@ -856,4 +860,142 @@
 
 .petals--after-hero.is-on {
   opacity: 1;
+}
+
+/* ---------- LINE official green button (#06C755 + white text) ---------- */
+.btn-line {
+  background: #06c755;
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(6, 199, 85, 0.32);
+  animation: none;
+}
+
+.btn-line:hover {
+  background: #05b34c;
+}
+
+.btn-line::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+}
+
+.header-cta.btn-line,
+.sp-floating-bar .btn-line {
+  font-weight: 700;
+}
+
+/* ---------- Opening curtain (same choreography as the practical edition) ----------
+   Real logo mark is wiped in (never redrawn); curtain lifts after ~1.85s, tap to skip. */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  background-color: #1d2023;
+  background-image:
+    linear-gradient(155deg, rgba(22, 24, 27, 0.86) 0%, rgba(36, 39, 44, 0.88) 100%),
+    url("../assets/images/real-mortex-dark.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 1.05s var(--ease-out), opacity 0.9s var(--ease-out), visibility 0.9s ease;
+  /* no-JS safety: curtain removes itself */
+  animation: curtainAutoHide 0.01s linear 4s forwards;
+}
+
+.opening-curtain.is-done {
+  transform: translate3d(0, -104%, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes curtainAutoHide {
+  to {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.opening-curtain__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(148px, 42vw, 220px);
+  margin-bottom: 0.25rem;
+}
+
+.opening-curtain__mark {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(235, 240, 246, 0.24));
+  animation: openingMarkWipe 1.4s cubic-bezier(0.32, 0.04, 0.22, 1) 0.05s both;
+}
+
+@keyframes openingMarkWipe {
+  from {
+    clip-path: inset(-40px 100% -40px -40px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(-40px -40px -40px -40px);
+    opacity: 1;
+  }
+}
+
+.opening-curtain__brand {
+  font-family: var(--font-en);
+  font-size: clamp(1.25rem, 3.6vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: #fff;
+}
+
+.opening-curtain__line {
+  width: min(210px, 56vw);
+  height: 1.5px;
+  background: linear-gradient(90deg, #8d9296, #e9ebec, #fff, #9ca1a5, #868b8f);
+  background-size: 240% 100%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  animation: curtainGleam 2.2s ease-in-out infinite;
+}
+
+@keyframes curtainGleam {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+.opening-curtain__bpm {
+  font-family: var(--font-en);
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  color: #c8ccd1;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.opening-curtain__skip {
+  position: absolute;
+  bottom: 2.25rem;
+  font-family: var(--font-en);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: #b4b9c2;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-curtain {
+    display: none;
+  }
 }

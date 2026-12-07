@@ -24,3 +24,9 @@ assets/images 実用版のスタジオ実写（トリミング/縮小のみ。�
 文面・料金・スケジュール・イベント・アクセスは [dance-zone-vivace-prototype](https://github.com/plainfield-dev/dance-zone-vivace-prototype)（実用版）の記載をそのまま引き継いでおり、新しい事実は追加していません。グループクラスのルーティーン表は掲載していません。
 
 `noindex` を設定しています。
+
+## 第2弾の更新
+- 回る円形文字バッジ（DANCE・JOY・VIVACE）をヒーローに追加（中央は実写の花写真）
+- LINEへのボタンは LINE 公式の緑 `#06C755` ＋白文字に統一
+- オープニング演出を実用版と同じ流れ（暗幕→ロゴ→TEMPO 120 BPM→上へ開く／タップでスキップ）に変更
+- Vマークはすべて実ロゴ原画（`assets/images/vivace_logo_original.png`）由来の画像に差し替え。`vivace-mark-*.png` / `vivace-logo-*.png` は原画のトリミング・縮小・白黒反転のみ

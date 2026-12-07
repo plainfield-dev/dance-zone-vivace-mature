@@ -186,7 +186,7 @@
   border: 1px solid #b4b9c2;
   overflow: hidden;
   box-shadow: var(--shadow-lift);
-  animation: floatY 9s ease-in-out infinite, heroOpen 2.2s var(--ease-out) both;
+  animation: floatY 9s ease-in-out infinite, heroOpen 2.2s var(--ease-out) 1.6s both;
 }
 
 .hero-photo-main img {
@@ -253,8 +253,9 @@
   top: 2%;
   width: clamp(104px, 28vw, 150px);
   aspect-ratio: 1;
-  color: var(--ink-primary);
-  animation: spinSlow 30s linear infinite;
+  color: var(--ink-secondary);
+  animation: spinSlow 14s linear infinite;
+  filter: drop-shadow(0 6px 14px rgba(31, 35, 38, 0.16));
 }
 
 .hero-badge-core {
@@ -268,11 +269,15 @@
   pointer-events: none;
 }
 
-.hero-badge-core svg {
-  width: 38%;
-  height: 38%;
-  color: var(--accent-flower);
-  animation: beatDot 1.2s ease-in-out infinite alternate;
+/* real flower photo inside the rotating ring */
+.hero-badge-core img {
+  width: 52%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #b4b9c2;
 }
 
 .hero-badge text {

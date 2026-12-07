@@ -6,6 +6,23 @@
 (function () {
   "use strict";
 
+  // Opening curtain (same flow as the practical edition): ~1.85s, tap to skip, skipped on hash links / reduced motion
+  var curtain = document.getElementById("opening-curtain");
+  if (curtain) {
+    var curtainDone = false;
+    var dismissCurtain = function () {
+      if (curtainDone) return;
+      curtainDone = true;
+      curtain.classList.add("is-done");
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.location.hash) {
+      dismissCurtain();
+    } else {
+      curtain.addEventListener("click", dismissCurtain, { once: true });
+      window.setTimeout(dismissCurtain, 1850);
+    }
+  }
+
   var root = document.documentElement;
   root.classList.add("js-ready");
 
