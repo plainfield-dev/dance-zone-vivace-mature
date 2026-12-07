@@ -1,10 +1,11 @@
 /* ==========================================================================
-   Percussion UI Sound + Gentle Cha-Cha BGM — Dance zone VIVACE (Style C)
+   Percussion UI Sound + Gentle 10-min Cha-Cha & Waltz BGM — VIVACE (Style C)
    Shared across all 4 pages (index / lesson / events / access).
    - Button sounds: 100% Web Audio API synthesis (no external files, <= 0.5s).
-   - BGM: owner's compressed seamless Cha-Cha loop (./assets/audio/bgm-chacha-loop.mp3),
-     lazy-loaded after page load / on first tap, ultra-quiet GainNode volume with
-     smooth fade-in (works reliably on iOS Safari where audio.volume is read-only).
+   - BGM: owner's full 10m15s Cha-Cha -> 2s pause -> Waltz track
+     (./assets/audio/bgm-chacha-waltz.mp3, compressed for web), streamed lazily
+     via HTMLAudioElement + Web Audio GainNode (true ultra-quiet volume &
+     smooth fade-in even on iOS Safari where audio.volume is read-only).
    ========================================================================== */
 
 (function () {
@@ -16,12 +17,11 @@
   var MIN_TRIGGER_GAP_MS = 35;
 
   // BGM configuration (whisper-soft, well below button percussion)
-  var BGM_SRC = "./assets/audio/bgm-chacha-loop.mp3";
-  var BGM_VOLUME = 0.06; // ~ -40 dBFS RMS continuous (well below percussion hits)
+  var BGM_SRC = "./assets/audio/bgm-chacha-waltz.mp3";
+  var BGM_VOLUME = 0.06; // ~ -39.7 dBFS RMS continuous (well below percussion hits)
   var BGM_LOWPASS_HZ = 6500; // Warm, non-fatiguing background timbre
   var BGM_FADE_IN_SEC = 1.8;
   var BGM_FADE_OUT_SEC = 0.22;
-  var BGM_EXACT_LOOP_SEC = 31.534; // 16-bar beat-aligned crossfaded loop length
 
   var ctx = null;
   var masterBus = null;
@@ -30,19 +30,15 @@
   var lastTriggerAt = 0;
   var enabled = loadEnabled();
 
-  // BGM state
-  var bgmArrayBufferPromise = null;
-  var bgmBuffer = null;
-  var bgmDecodePromise = null;
-  var bgmLoopStart = 0;
-  var bgmLoopEnd = BGM_EXACT_LOOP_SEC;
-  var bgmSource = null;
+  // Streaming BGM state
+  var bgmAudio = null;
+  var bgmMediaSource = null;
+  var bgmUsingWebAudio = false;
   var bgmGain = null;
   var bgmLowpass = null;
   var bgmPlaying = false;
+  var bgmStarting = false;
   var bgmWanted = false;
-  var bgmStartedAt = 0;
-  var bgmOffset = 0;
   var bgmStopTimer = null;
   var bgmPausedByHide = false;
 
@@ -172,197 +168,131 @@
     /* will lazily create on first gesture */
   }
 
-  /* 3. BGM lazy loading, gapless loop & fade-in/out ----------------------- */
-  function fetchBgmBytes() {
-    if (bgmArrayBufferPromise) return bgmArrayBufferPromise;
-    if (typeof window.fetch !== "function") return null;
-    bgmArrayBufferPromise = window
-      .fetch(BGM_SRC, { credentials: "same-origin" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("BGM HTTP " + res.status);
-        return res.arrayBuffer();
-      })
-      .catch(function () {
-        bgmArrayBufferPromise = null;
-        return null;
-      });
-    return bgmArrayBufferPromise;
-  }
-
-  function computeGaplessBounds(buffer) {
-    var dur = buffer.duration;
-    if (dur <= BGM_EXACT_LOOP_SEC + 0.008) {
-      return { start: 0, end: dur };
+  /* 3. Streaming BGM (10m15s Cha-Cha & Waltz, lazy-loaded, full loop) ----- */
+  function ensureBgmAudio(preloadMode) {
+    if (!bgmAudio) {
+      var audio = new window.Audio();
+      audio.loop = true;
+      audio.preload = preloadMode || "none";
+      audio.playsInline = true;
+      audio.volume = 1.0;
+      audio.src = BGM_SRC;
+      bgmAudio = audio;
+    } else if (preloadMode && bgmAudio.preload === "none") {
+      bgmAudio.preload = preloadMode;
     }
-    // If decoder retained LAME encoder delay padding, trim exact leading pad
-    var data = buffer.getChannelData(0);
-    var maxScan = Math.min(data.length, Math.floor(buffer.sampleRate * 0.045));
-    var firstActive = 0;
-    for (var i = 0; i < maxScan; i++) {
-      if (Math.abs(data[i]) > 0.0008) {
-        firstActive = i;
-        break;
+
+    // Route through Web Audio GainNode once (ensures ultra-quiet volume on iOS Safari)
+    if (!bgmMediaSource) {
+      var audioCtx = ensureContext();
+      if (audioCtx && bgmGain && typeof audioCtx.createMediaElementSource === "function") {
+        try {
+          bgmMediaSource = audioCtx.createMediaElementSource(bgmAudio);
+          bgmMediaSource.connect(bgmGain);
+          bgmUsingWebAudio = true;
+          bgmAudio.volume = 1.0;
+        } catch (e) {
+          bgmUsingWebAudio = false;
+          bgmAudio.volume = BGM_VOLUME;
+        }
+      } else {
+        bgmUsingWebAudio = false;
+        bgmAudio.volume = BGM_VOLUME;
       }
     }
-    var start = firstActive / buffer.sampleRate;
-    var end = Math.min(dur, start + BGM_EXACT_LOOP_SEC);
-    return { start: start, end: end };
+
+    return bgmAudio;
   }
 
-  function loadBgmBuffer() {
-    if (bgmBuffer) return Promise.resolve(bgmBuffer);
-    if (bgmDecodePromise) return bgmDecodePromise;
-
-    var audioCtx = ensureContext();
-    var bytesPromise = fetchBgmBytes();
-    if (!audioCtx || !bytesPromise) return Promise.resolve(null);
-
-    bgmDecodePromise = bytesPromise
-      .then(function (arrayBuf) {
-        if (!arrayBuf) return null;
-        // Slice to guard against detached buffer if re-decoded
-        var copy = arrayBuf.slice(0);
-        return new Promise(function (resolve) {
-          var settled = false;
-          var done = function (decoded) {
-            if (settled) return;
-            settled = true;
-            resolve(decoded || null);
-          };
-          try {
-            var p = audioCtx.decodeAudioData(copy, done, function () {
-              done(null);
-            });
-            if (p && typeof p.then === "function") {
-              p.then(done, function () {
-                done(null);
-              });
-            }
-          } catch (e) {
-            done(null);
-          }
-        });
-      })
-      .then(function (decoded) {
-        if (decoded) {
-          bgmBuffer = decoded;
-          var bounds = computeGaplessBounds(decoded);
-          bgmLoopStart = bounds.start;
-          bgmLoopEnd = bounds.end;
-        } else {
-          bgmDecodePromise = null;
-        }
-        return bgmBuffer;
-      });
-
-    return bgmDecodePromise;
-  }
-
-  function startBgmNode() {
-    if (!enabled || !bgmWanted || bgmPlaying || !bgmBuffer) return false;
-    var audioCtx = ensureContext();
-    if (!audioCtx || !bgmGain) return false;
-
-    if (bgmStopTimer) {
-      window.clearTimeout(bgmStopTimer);
-      bgmStopTimer = null;
-    }
-
-    // Tear down any lingering previous node safely
-    if (bgmSource) {
+  function applyFadeIn() {
+    if (bgmUsingWebAudio && ctx && bgmGain) {
+      var now = ctx.currentTime;
       try {
-        bgmSource.stop();
-        bgmSource.disconnect();
+        bgmGain.gain.cancelScheduledValues(now);
+        bgmGain.gain.setValueAtTime(0.0001, now);
+        bgmGain.gain.linearRampToValueAtTime(BGM_VOLUME, now + BGM_FADE_IN_SEC);
       } catch (e) {
         /* ignore */
       }
-      bgmSource = null;
+    } else if (bgmAudio) {
+      bgmAudio.volume = BGM_VOLUME;
     }
-
-    var loopLen = Math.max(0.1, bgmLoopEnd - bgmLoopStart);
-    var offsetInLoop = bgmOffset % loopLen;
-    if (offsetInLoop < 0) offsetInLoop = 0;
-
-    var src = audioCtx.createBufferSource();
-    src.buffer = bgmBuffer;
-    src.loop = true;
-    src.loopStart = bgmLoopStart;
-    src.loopEnd = bgmLoopEnd;
-    src.connect(bgmGain);
-
-    var now = audioCtx.currentTime;
-    try {
-      bgmGain.gain.cancelScheduledValues(now);
-      bgmGain.gain.setValueAtTime(0.0001, now);
-      bgmGain.gain.linearRampToValueAtTime(BGM_VOLUME, now + BGM_FADE_IN_SEC);
-      src.start(now, bgmLoopStart + offsetInLoop);
-    } catch (e) {
-      return false;
-    }
-
-    bgmSource = src;
-    bgmPlaying = true;
-    bgmStartedAt = now;
-    return true;
   }
 
   function requestStartBgm() {
     if (!enabled) return false;
     bgmWanted = true;
-    if (bgmPlaying) return true;
+    if (bgmPlaying || bgmStarting) return true;
 
-    var audioCtx = warmUp();
-    if (!audioCtx) return false;
+    warmUp();
+    var audio = ensureBgmAudio("auto");
+    if (!audio) return false;
 
-    if (bgmBuffer) {
-      return startBgmNode();
-    }
-
-    var p = loadBgmBuffer();
-    if (p && typeof p.then === "function") {
-      p.then(function (decoded) {
-        if (decoded && enabled && bgmWanted && !bgmPlaying && !document.hidden) {
-          startBgmNode();
-        }
-      });
-    }
-    return true;
-  }
-
-  function stopBgm(immediate) {
-    bgmWanted = false;
     if (bgmStopTimer) {
       window.clearTimeout(bgmStopTimer);
       bgmStopTimer = null;
     }
 
-    if (!bgmPlaying || !bgmSource) {
+    applyFadeIn();
+    bgmStarting = true;
+
+    try {
+      var playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(
+          function () {
+            bgmStarting = false;
+            if (!enabled || !bgmWanted || document.hidden) {
+              try {
+                audio.pause();
+              } catch (e) {
+                /* ignore */
+              }
+              bgmPlaying = false;
+              return;
+            }
+            bgmPlaying = true;
+          },
+          function () {
+            bgmStarting = false;
+            bgmPlaying = false;
+          }
+        );
+      } else {
+        bgmStarting = false;
+        bgmPlaying = !audio.paused;
+      }
+      return true;
+    } catch (e) {
+      bgmStarting = false;
       bgmPlaying = false;
-      return;
+      return false;
+    }
+  }
+
+  function stopBgm(immediate) {
+    bgmWanted = false;
+    bgmStarting = false;
+    if (bgmStopTimer) {
+      window.clearTimeout(bgmStopTimer);
+      bgmStopTimer = null;
     }
 
-    var audioCtx = ctx;
-    var nodeToStop = bgmSource;
-    bgmSource = null;
+    var audio = bgmAudio;
+    var wasPlaying = bgmPlaying || (audio && !audio.paused);
     bgmPlaying = false;
+    if (!audio || !wasPlaying) return;
 
-    var loopLen = Math.max(0.1, bgmLoopEnd - bgmLoopStart);
-    if (audioCtx) {
-      var elapsed = Math.max(0, audioCtx.currentTime - bgmStartedAt);
-      bgmOffset = (bgmOffset + elapsed) % loopLen;
-    }
-
-    if (immediate || !audioCtx || !bgmGain) {
+    if (immediate || !bgmUsingWebAudio || !ctx || !bgmGain) {
       try {
-        nodeToStop.stop();
-        nodeToStop.disconnect();
+        audio.pause();
       } catch (e) {
         /* ignore */
       }
       return;
     }
 
-    var now = audioCtx.currentTime;
+    var now = ctx.currentTime;
     try {
       bgmGain.gain.cancelScheduledValues(now);
       bgmGain.gain.setValueAtTime(Math.max(0.0001, bgmGain.gain.value), now);
@@ -373,22 +303,23 @@
 
     bgmStopTimer = window.setTimeout(function () {
       bgmStopTimer = null;
-      try {
-        nodeToStop.stop();
-        nodeToStop.disconnect();
-      } catch (e) {
-        /* ignore */
+      if (!bgmWanted && bgmAudio) {
+        try {
+          bgmAudio.pause();
+        } catch (e) {
+          /* ignore */
+        }
       }
     }, Math.round((BGM_FADE_OUT_SEC + 0.04) * 1000));
   }
 
-  // Idle lazy prefetch ONLY after full page load, only if sound is ON & not Save-Data
-  function scheduleIdlePrefetch() {
+  // Idle metadata-only warm-up AFTER full page load (never downloads full 4.7MB upfront)
+  function scheduleIdleMetadata() {
     if (!enabled) return;
     if (navigator.connection && navigator.connection.saveData) return;
     var run = function () {
-      if (enabled && !bgmBuffer) {
-        loadBgmBuffer();
+      if (enabled && !bgmAudio) {
+        ensureBgmAudio("metadata");
       }
     };
     if (typeof window.requestIdleCallback === "function") {
@@ -399,12 +330,12 @@
   }
 
   if (document.readyState === "complete") {
-    scheduleIdlePrefetch();
+    scheduleIdleMetadata();
   } else {
-    window.addEventListener("load", scheduleIdlePrefetch, { once: true });
+    window.addEventListener("load", scheduleIdleMetadata, { once: true });
   }
 
-  // Gesture hook: unlock AudioContext immediately & start BGM on first non-toggle tap
+  // Gesture hook: unlock AudioContext & start streaming BGM on first non-toggle tap
   function isToggleTarget(target) {
     return !!(target && typeof target.closest === "function" && target.closest("[data-sound-toggle]"));
   }
@@ -413,19 +344,20 @@
     warmUp();
     // Never start BGM from the ON/OFF button itself (ON resumes on the NEXT tap)
     if (isToggleTarget(e.target)) return;
-    if (e.type === "pointerdown" && e.pointerType === "mouse" && e.button !== 0) return;
-    if (enabled && !bgmPlaying) {
+    if ((e.type === "pointerdown" || e.type === "click") && e.pointerType === "mouse" && e.button !== 0) return;
+    if (enabled && !bgmPlaying && !bgmStarting) {
       requestStartBgm();
     }
   }
 
   window.addEventListener("touchstart", onUserGesture, { capture: true, passive: true });
   window.addEventListener("pointerdown", onUserGesture, { capture: true, passive: true });
+  window.addEventListener("click", onUserGesture, { capture: true, passive: true });
   window.addEventListener("keydown", onUserGesture, { capture: true, passive: true });
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
-      if (bgmPlaying) {
+      if (bgmPlaying || (bgmAudio && !bgmAudio.paused)) {
         bgmPausedByHide = true;
         stopBgm(true);
       }
@@ -942,9 +874,9 @@
       stopBgm(false);
     } else {
       // Do NOT start BGM immediately on toggle click; next user tap will resume it.
-      // Quietly warm buffer in background so the next tap starts immediately.
-      if (!bgmBuffer && !(navigator.connection && navigator.connection.saveData)) {
-        loadBgmBuffer();
+      // Prepare metadata-only audio element quietly if not yet created.
+      if (!bgmAudio && !(navigator.connection && navigator.connection.saveData)) {
+        ensureBgmAudio("metadata");
       }
     }
     renderToggle();
@@ -1008,21 +940,27 @@
       targetVolume: BGM_VOLUME,
       fadeInSec: BGM_FADE_IN_SEC,
       isPlaying: function () {
-        return bgmPlaying;
+        return !!(bgmPlaying && bgmAudio && !bgmAudio.paused);
       },
       isLoaded: function () {
-        return !!bgmBuffer;
+        return !!(bgmAudio && bgmAudio.readyState >= 1);
       },
-      getLoopBounds: function () {
+      getStatus: function () {
         return {
-          start: bgmLoopStart,
-          end: bgmLoopEnd,
-          duration: bgmBuffer ? bgmBuffer.duration : 0
+          src: bgmAudio ? bgmAudio.getAttribute("src") : BGM_SRC,
+          duration: bgmAudio && Number.isFinite(bgmAudio.duration) ? bgmAudio.duration : 0,
+          currentTime: bgmAudio ? bgmAudio.currentTime : 0,
+          loop: bgmAudio ? !!bgmAudio.loop : true,
+          paused: bgmAudio ? !!bgmAudio.paused : true,
+          readyState: bgmAudio ? bgmAudio.readyState : 0,
+          usingWebAudioGain: bgmUsingWebAudio
         };
       },
+      getElement: function () {
+        return bgmAudio;
+      },
       start: requestStartBgm,
-      stop: stopBgm,
-      load: loadBgmBuffer
+      stop: stopBgm
     }
   };
 })();
