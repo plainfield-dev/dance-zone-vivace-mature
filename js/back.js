@@ -46,9 +46,9 @@
     (function go() {
       var el = document.getElementById(st.id);
       var y = el ? el.getBoundingClientRect().top + window.scrollY - st.off : st.y;
-      window.scrollTo(0, Math.max(0, y));
+      window.scrollTo({ top: Math.max(0, y), left: 0, behavior: "instant" });
       // lazy images may shift layout: re-apply a few times
-      if (++tries < 8) setTimeout(go, 150);
+      if (++tries < 14) setTimeout(go, 150);
     })();
     try { store.removeItem(KEY); } catch (e) {}
   }

@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/tokens.css?v=c11">
   <link rel="stylesheet" href="./css/base.css?v=c11">
-  <link rel="stylesheet" href="./css/components.css?v=c11">
-  <link rel="stylesheet" href="./css/pages.css?v=c12">
+  <link rel="stylesheet" href="./css/components.css?v=c12">
+  <link rel="stylesheet" href="./css/pages.css?v=c13">
 </head>
 <body data-page="index">
   <div class="opening-curtain" id="opening-curtain" role="presentation">
@@ -45,6 +45,7 @@
         <ul class="header-nav-list">
           <li><a class="nav-link" href="./index.html" aria-current="page">ホーム</a></li>
           <li><a class="nav-link" href="./lesson.html">レッスンと料金</a></li>
+          <li><a class="nav-link" href="./trial.html">体験の流れ</a></li>
           <li><a class="nav-link" href="./events.html">イベント</a></li>
           <li><a class="nav-link" href="./access.html">アクセス</a></li>
         </ul>
@@ -62,8 +63,9 @@
       <div class="drawer-list">
         <a class="drawer-link" style="--i:0" href="./index.html"><span>ホーム</span><span class="drawer-link-en">HOME</span></a>
         <a class="drawer-link" style="--i:1" href="./lesson.html"><span>レッスンと料金</span><span class="drawer-link-en">LESSON</span></a>
-        <a class="drawer-link" style="--i:2" href="./events.html"><span>イベント</span><span class="drawer-link-en">EVENT</span></a>
-        <a class="drawer-link" style="--i:3" href="./access.html"><span>アクセス</span><span class="drawer-link-en">ACCESS</span></a>
+        <a class="drawer-link" style="--i:2" href="./trial.html"><span>体験の流れ</span><span class="drawer-link-en">TRIAL</span></a>
+        <a class="drawer-link" style="--i:3" href="./events.html"><span>イベント</span><span class="drawer-link-en">EVENT</span></a>
+        <a class="drawer-link" style="--i:4" href="./access.html"><span>アクセス</span><span class="drawer-link-en">ACCESS</span></a>
       </div>
     </nav>
     <a class="btn btn-line btn-block" href="https://line.me/R/ti/p/@dancezonevivace" target="_blank" rel="noopener">LINEで無料体験を予約する</a>
@@ -188,7 +190,8 @@
             </div>
           </article>
         </div>
-        <div class="become-actions" data-reveal="up">
+        <div class="become-actions" id="become-actions" data-reveal="up">
+          <a class="btn btn-ghost become-flow" href="./trial.html" data-return="become-actions">体験の流れを見る <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-primary" href="./lesson.html">レッスンと料金を見る <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="./events.html">イベントをのぞいてみる <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
@@ -420,6 +423,7 @@
           <ul class="footer-nav-list">
             <li><a class="footer-nav-link" href="./index.html">ホーム</a></li>
             <li><a class="footer-nav-link" href="./lesson.html">レッスンと料金</a></li>
+            <li><a class="footer-nav-link" href="./trial.html">体験の流れ</a></li>
             <li><a class="footer-nav-link" href="./events.html">イベント</a></li>
             <li><a class="footer-nav-link" href="./access.html">アクセス</a></li>
           </ul>
@@ -445,10 +449,11 @@
   <div class="sp-floating-bar" data-floating-bar>
     <a class="btn btn-line" href="https://line.me/R/ti/p/@dancezonevivace" target="_blank" rel="noopener">LINEで無料体験</a>
     <a class="btn btn-light btn-ghost" href="tel:08043920798">電話</a>
+    <a class="btn btn-light btn-ghost bar-flow" href="./trial.html" aria-label="体験の流れ">流れ</a>
   </div>
 
   <script src="./js/main.js?v=c11"></script>
-  <script src="./js/back.js?v=1"></script>
-  <script src="./js/sound.js?v=c13"></script>
+  <script src="./js/back.js?v=2"></script>
+  <script src="./js/sound.js?v=c14"></script>
 </body>
 </html>
