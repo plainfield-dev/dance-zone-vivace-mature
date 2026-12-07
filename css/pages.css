@@ -262,6 +262,14 @@
   box-shadow: 0 0 0 1.5px var(--accent-flower-light);
 }
 
+.hero-badge-core img.badge-note {
+  width: 56%;
+  object-fit: contain;
+  border: 0;
+  box-shadow: 0 0 0 1.5px var(--accent-champagne);
+  background: #fff;
+}
+
 .hero-badge text {
   font-family: var(--font-en);
   font-weight: 700;
