@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   /* Surface — White, Silver, Mortex */
   --bg-white: #ffffff;
   --bg-mist: #f4f5f5;
