@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------------
    To add / replace a month, edit ONLY the VIVACE_CALENDAR object below:
      - weekly   : regular timetable (weekday 0=Sun … 6=Sat) — change only when the timetable changes
-     - closedWeekdays : regular closed days (0=Sun, 4=Thu)
+     - closedWeekdays : regular closed days (0=Sun)
      - months   : one entry per month, key "YYYY-MM"
          closures   : [{ from:"YYYY-MM-DD", to:"YYYY-MM-DD" (optional), label }]  臨時休み・年末年始休業など
          events     : [{ date, label }]                                             イベント
@@ -20,7 +20,7 @@ var VIVACE_CALENDAR = {
       { type: "gp", label: "GP", time: "14:00" }
     ]
   },
-  closedWeekdays: [0, 4],
+  closedWeekdays: [0],
   legend: [
     { type: "closed", label: "休み（定休・臨時休み）" },
     { type: "gp", label: "グループクラス（GP）" },
