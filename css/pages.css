@@ -1368,7 +1368,7 @@ img.flower-cut {
   right: max(24px, calc(50% - 600px + 24px));
   z-index: 1;
   display: flex;
-  gap: clamp(18px, 3vw, 40px);
+  gap: clamp(12px, 2vw, 28px);
   align-items: flex-start;
   pointer-events: none;
 }
@@ -1384,8 +1384,12 @@ img.flower-cut {
   margin-top: 8px;
 }
 
-.hang--shoes {
-  margin-top: 6px;
+.hang--shoes-m {
+  margin-top: 4px;
+}
+
+.hang--shoes-w {
+  margin-top: 10px;
 }
 
 .hang svg {
@@ -1414,7 +1418,8 @@ img.flower-cut {
     width: 26px;
   }
 
-  .hang--tux {
+  .hang--tux,
+  .hang--shoes-m {
     display: none;
   }
 }
