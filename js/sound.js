@@ -791,6 +791,10 @@
       return resolveNavInstrument(navLink.getAttribute("href") || "");
     }
 
+    // 3-step links on the home page / back buttons on sub pages
+    if (target.closest("a.become-link")) return "shaker";
+    if (target.closest("a.back-btn")) return "caxixi";
+
     // LINE reservation / consultation CTA buttons
     if (target.closest("a.btn-line")) return "pandeiro";
 

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/tokens.css?v=c11">
   <link rel="stylesheet" href="./css/base.css?v=c11">
   <link rel="stylesheet" href="./css/components.css?v=c11">
-  <link rel="stylesheet" href="./css/pages.css?v=c11">
+  <link rel="stylesheet" href="./css/pages.css?v=c12">
 </head>
 <body data-page="lesson">
   <a href="#main-content" class="skip-link">本文へスキップ</a>
@@ -65,6 +65,7 @@
   <section class="page-hero mist">
     <img class="hero-leaf" src="./assets/svg/leaf-branch.svg" width="300" height="520" alt="">
     <div class="container">
+      <a class="back-btn" href="./index.html" data-back><span aria-hidden="true">←</span> もどる</a>
       <span class="page-hero-en">LESSONS &amp; PRICING</span>
       <h1 class="page-hero-title"><span class="ib">レッスンと</span><span class="ib">料金</span></h1>
       <p class="page-hero-lead">わかりやすく、続けやすい料金体系です。ご自分のペースや楽しみ方に合わせてお選びいただけます。</p>
@@ -80,7 +81,7 @@
           <p class="section-lead">入会金・月会費は無料です。はじめての方も、ご自分のペースで無理なく始められます。</p>
         </div>
 
-        <div class="trial" data-reveal="pop">
+        <div class="trial" id="trial" data-reveal="pop">
           <div>
             <span class="trial-label">FIRST TRIAL LESSON</span>
             <h3 class="trial-title"><span class="ib">マンツーマン</span><span class="ib">体験レッスン</span></h3>
@@ -121,7 +122,7 @@
           <p class="discount-note">※ 参考価格は通常1回料金から割引率で計算した金額です。くわしくは体験レッスンやLINEでお気軽におたずねください。</p>
         </div>
 
-        <div class="price-grid">
+        <div class="price-grid" id="courses">
           <article class="card price-card" data-reveal="up">
             <span class="tag tag--leaf price-tag">はじめての方に</span>
             <h3 class="price-name">入門コース</h3>
@@ -358,6 +359,7 @@
 
   <script src="./js/main.js?v=c11"></script>
   <script src="./js/calendar.js?v=2"></script>
-  <script src="./js/sound.js?v=c12"></script>
+  <script src="./js/back.js?v=1"></script>
+  <script src="./js/sound.js?v=c13"></script>
 </body>
 </html>
