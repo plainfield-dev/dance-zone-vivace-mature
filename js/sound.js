@@ -757,6 +757,7 @@
   /* 6. Target resolution (major buttons, links, navigation only) ---------- */
   function resolveNavInstrument(href) {
     if (!href) return null;
+    if (href.indexOf("trial.html") !== -1) return "claves";
     if (href.indexOf("lesson.html") !== -1) return "bongo";
     if (href.indexOf("events.html") !== -1) return "agogo";
     if (href.indexOf("access.html") !== -1) return "conga";
@@ -793,6 +794,7 @@
 
     // 3-step links on the home page / back buttons on sub pages
     if (target.closest("a.become-link")) return "shaker";
+    if (target.closest("a.bar-flow, a.become-flow")) return "claves";
     if (target.closest("a.back-btn")) return "caxixi";
 
     // LINE reservation / consultation CTA buttons
