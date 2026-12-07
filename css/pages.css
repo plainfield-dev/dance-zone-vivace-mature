@@ -697,6 +697,13 @@
 .cta {
   text-align: center;
   overflow: hidden;
+  padding-bottom: calc(var(--section-pad-y) + 90px);
+}
+
+@media (min-width: 700px) {
+  .cta {
+    padding-bottom: var(--section-pad-y);
+  }
 }
 
 .cta-title {
