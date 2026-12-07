@@ -1429,3 +1429,314 @@ img.flower-cut {
     animation: none;
   }
 }
+
+/* ---------- Monthly calendar ---------- */
+.cal {
+  --cal-closed: #8a9096;
+  --cal-gp: #2b2f33;
+  --cal-ls: #cdb987;
+  --cal-event: #d9a3ad;
+  --cal-short: #6f8ea0;
+}
+
+.cal-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cal-tab {
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink-secondary);
+  font-family: var(--font-jp);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.cal-tab.is-active {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #fff;
+}
+
+.cal-title {
+  text-align: center;
+  font-size: var(--text-h3);
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-subtle);
+  border: 1px solid var(--line-subtle);
+}
+
+.cal-dow {
+  padding: 8px 0;
+  background: var(--bg-mist);
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.cal-cell {
+  min-height: 64px;
+  padding: 4px 3px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cal-cell.is-blank {
+  background: var(--bg-mist);
+}
+
+.cal-cell.is-closed {
+  background: #eceef0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(31, 35, 38, 0.05) 6px 7px);
+}
+
+.cal-num {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.cal-mark {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.cal-mark-time {
+  display: none;
+  font-family: var(--font-en);
+  font-weight: 600;
+}
+
+.cal-mark--closed {
+  background: var(--cal-closed);
+  color: #fff;
+}
+
+.cal-mark--gp {
+  background: var(--cal-gp);
+  color: #fff;
+}
+
+.cal-mark--ls {
+  background: var(--cal-ls);
+  color: #3d3418;
+}
+
+.cal-mark--event {
+  background: var(--cal-event);
+  color: #4a2430;
+}
+
+.cal-mark--short {
+  background: var(--cal-short);
+  color: #fff;
+}
+
+.cal-sub {
+  font-size: 0.625rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: center;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cal-closed);
+}
+
+.cal-dot--gp {
+  background: var(--cal-gp);
+}
+
+.cal-dot--ls {
+  background: var(--cal-ls);
+}
+
+.cal-dot--event {
+  background: var(--cal-event);
+}
+
+.cal-dot--short {
+  background: var(--cal-short);
+}
+
+.cal-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 720px) {
+  .cal-cell {
+    min-height: 92px;
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .cal-mark {
+    font-size: 0.75rem;
+    padding: 3px 9px;
+  }
+
+  .cal-mark-time {
+    display: inline;
+  }
+
+  .cal-sub {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------- Group class routine ---------- */
+.routine-period {
+  text-align: center;
+  margin: 0 0 22px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+}
+
+.routine-period::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: #d8c99f;
+}
+
+.routine-item {
+  background: #fff;
+  border: 1px solid var(--line-subtle);
+  margin-bottom: 12px;
+}
+
+.routine-item summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 14px 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.routine-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.routine-tag {
+  flex: none;
+  padding: 3px 12px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.routine-name {
+  min-width: 0;
+}
+
+.routine-item[open] .faq-icon::after {
+  transform: rotate(0);
+}
+
+.routine-panel {
+  padding: 0 20px 18px;
+}
+
+.routine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.routine-table th,
+.routine-table td {
+  padding: 10px 6px;
+  border-top: 1px solid var(--line-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.routine-table th {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.routine-table td {
+  width: 42%;
+  font-family: var(--font-en);
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .routine-item summary {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 12px 16px;
+  }
+
+  .routine-name {
+    flex: 1 1 60%;
+  }
+
+  .routine-table td {
+    width: 38%;
+  }
+}
