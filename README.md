@@ -3,7 +3,7 @@
 使い捨ての試作サイトです（Studio AKASHI）。既存の実用版・コンセプト版、および本番ドメイン `dancezonevivace.com` とは完全に独立しています。
 
 - 公開URL（GitHub Pages）: https://plainfield-dev.github.io/dance-zone-vivace-mature/
-- 世界観: モールテックス（グレー）× シルバー × 白 × 植物とお花 × モダン。主題は「ダンスの楽しさ」を大人っぽく上質に（深いグレー・ワイン・深緑、明朝見出し、ゆったりした動き）
+- 世界観: モールテックス（グレー）× シルバー × 白 × 植物とお花 × モダン。主題は「ダンスの楽しさ」を大人っぽく上質に（白・黒・グレー・シルバーのモノクロ基調、霞んだモールテックス、明朝見出し、ゆったりした動き。花は実写写真のみ）
 - 設計の水準: [studio-akashi-samples/food](https://github.com/plainfield-dev/studio-akashi-samples/tree/main/food) と同じ CSS 4層（tokens / base / components / pages）
 
 ## 構成

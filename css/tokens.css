@@ -9,7 +9,7 @@
   --bg-white: #ffffff;
   --bg-mist: #f4f5f5;
   --bg-silver: #e6e8e9;
-  --bg-mortex: #6f7478;
+  --bg-mortex: #a4a8ac;
   --bg-mortex-deep: #23262a;
   --bg-mortex-ink: #181a1c;
 
@@ -21,20 +21,26 @@
   --ink-on-dark-soft: #dfe2e4;
 
   /* Accent — Botanical green & Flower coral (AA on white / on dark) */
-  --accent-leaf: #2a5a47;
-  --accent-leaf-hover: #1d4637;
-  --accent-leaf-light: #a9c9b9;
-  --accent-flower: #7e2a42;
-  --accent-flower-light: #dcb8c2;
-  --accent-sun: #d9d4c7;
+  --accent-leaf: #2b2f33;
+  --accent-leaf-hover: #121416;
+  --accent-leaf-light: #b4b9c2;
+  --accent-flower: #4b5158;
+  --accent-flower-light: #c8ccd1;
+  --accent-sun: #b4b9c2;
+
+  /* Surface ink — swapped by .mist (light misty mortex) */
+  --surface-ink: #ffffff;
+  --surface-ink-soft: #dfe2e4;
+  --surface-line: rgba(255, 255, 255, 0.22);
+  --surface-card: rgba(255, 255, 255, 0.1);
 
   --line-subtle: rgba(31, 35, 38, 0.14);
   --line-strong: rgba(31, 35, 38, 0.34);
   --line-on-dark: rgba(255, 255, 255, 0.22);
 
   --grad-silver: linear-gradient(105deg, #8d9296 0%, #e9ebec 24%, #ffffff 40%, #9ca1a5 62%, #e4e6e7 82%, #868b8f 100%);
-  --grad-leaf: linear-gradient(135deg, #2a5a47, #4a8068);
-  --grad-flower: linear-gradient(135deg, #7e2a42, #a85a70);
+  --grad-leaf: linear-gradient(135deg, #26292c, #3f444a);
+  --grad-flower: linear-gradient(135deg, #4b5158, #6b7279);
 
   /* Typography */
   --font-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
@@ -57,9 +63,9 @@
   --gutter: clamp(24px, 6vw, 80px);
   --section-pad-y: clamp(96px, 13vw, 184px);
   --header-height: 76px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

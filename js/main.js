@@ -142,23 +142,24 @@
 
   /* 5. Falling petals & leaves (decorative) ------------------------------- */
   function petalSvg(kind) {
+    /* Monochrome silver / gray petals and leaves — restrained, no colour */
     if (kind === 0) {
-      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C 34 10 36 28 20 38 C 4 28 6 10 20 2 Z" fill="#dcb8c2"/><path d="M20 6 C 20 16 20 26 20 36" stroke="#a85a70" stroke-width="1.4" fill="none"/></svg>';
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C 34 10 36 28 20 38 C 4 28 6 10 20 2 Z" fill="#c9cdd1" stroke="#9aa0a6" stroke-width="1"/><path d="M20 6 C 20 16 20 26 20 36" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" fill="none"/></svg>';
     }
     if (kind === 1) {
-      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 C 2 14 16 3 36 4 C 37 24 24 37 4 36 Z" fill="#4a8068"/><path d="M6 34 C 14 24 24 14 33 7" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/></svg>';
+      return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 C 2 14 16 3 36 4 C 37 24 24 37 4 36 Z" fill="#aeb3b8" stroke="#8f959b" stroke-width="1"/><path d="M6 34 C 14 24 24 14 33 7" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/></svg>';
     }
     if (kind === 2) {
       return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 C 23 14 26 17 39 20 C 26 23 23 26 20 39 C 17 26 14 23 1 20 C 14 17 17 14 20 1 Z" fill="#e4e6e7" stroke="#9ca1a5" stroke-width="1"/></svg>';
     }
-    return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 C 31 9 33 25 20 36 C 7 25 9 9 20 3 Z" fill="#ffffff" stroke="#dcb8c2" stroke-width="2"/></svg>';
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 C 31 9 33 25 20 36 C 7 25 9 9 20 3 Z" fill="#f4f5f6" stroke="#a4a9ae" stroke-width="1.4"/></svg>';
   }
 
   if (!prefersReduced) {
     var layer = document.createElement("div");
     layer.className = "petals";
     layer.setAttribute("aria-hidden", "true");
-    var count = window.innerWidth < 700 ? 14 : 22;
+    var count = window.innerWidth < 700 ? 9 : 14;
     for (var i = 0; i < count; i++) {
       var p = document.createElement("span");
       p.className = "petal";

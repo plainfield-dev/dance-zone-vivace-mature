@@ -10,7 +10,7 @@
   z-index: var(--z-progress);
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--accent-leaf), var(--accent-flower), var(--accent-sun));
+  background: var(--grad-silver);
   pointer-events: none;
 }
 
@@ -254,7 +254,7 @@
   gap: 10px;
   min-height: 60px;
   padding: 16px 34px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-family: var(--font-jp);
   font-weight: 700;
   font-size: 1.125rem;
@@ -298,7 +298,7 @@
 .btn-primary {
   background: var(--accent-leaf);
   color: #fff;
-  box-shadow: 0 10px 26px rgba(42, 90, 71, 0.4);
+  box-shadow: 0 10px 26px rgba(43, 47, 51, 0.4);
   animation: btnPulse 4s ease-in-out infinite;
 }
 
@@ -309,10 +309,10 @@
 @keyframes btnPulse {
   0%,
   100% {
-    box-shadow: 0 10px 26px rgba(42, 90, 71, 0.4), 0 0 0 0 rgba(42, 90, 71, 0.45);
+    box-shadow: 0 10px 26px rgba(31, 35, 38, 0.22), 0 0 0 0 rgba(31, 35, 38, 0.16);
   }
   50% {
-    box-shadow: 0 10px 26px rgba(42, 90, 71, 0.4), 0 0 0 14px rgba(42, 90, 71, 0);
+    box-shadow: 0 10px 26px rgba(31, 35, 38, 0.22), 0 0 0 10px rgba(31, 35, 38, 0);
   }
 }
 
@@ -392,12 +392,15 @@
 .section-title::after {
   content: "";
   display: block;
-  height: 6px;
+  height: 3px;
   width: 0;
-  margin-top: 14px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--accent-flower), var(--accent-sun));
-  transition: width 1s var(--ease-out) 0.3s;
+  margin-top: 18px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #959ba5 0%, #e9ecf0 35%, #ffffff 50%, #b1b7c0 68%, #868c96 100%);
+  background-size: 240% 100%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+  transition: width 1.4s var(--ease-out) 0.3s;
+  animation: silverFlow 8s linear infinite;
 }
 
 .section-head--center .section-title::after {
@@ -590,7 +593,7 @@
 .tag {
   display: inline-block;
   padding: 4px 14px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--accent-flower);
   color: #fff;
   font-size: var(--text-sm);
@@ -815,21 +818,21 @@
   }
 }
 
-/* Transparent header over the dark hero: light text until scrolled */
+/* Transparent header over the light misty hero: dark text until scrolled */
 .site-header--overlay:not(.is-scrolled) {
-  color: #ffffff;
+  color: var(--ink-primary);
 }
 
 .site-header--overlay:not(.is-scrolled) .brand-sub {
-  color: #e6e8e9;
+  color: var(--ink-muted);
 }
 
 .site-header--overlay:not(.is-scrolled) .menu-toggle {
-  background: #ffffff;
+  background: var(--ink-primary);
 }
 
 .site-header--overlay:not(.is-scrolled) .menu-toggle-lines span {
-  background: var(--ink-primary);
+  background: #ffffff;
 }
 
 .site-header--overlay:not(.is-scrolled) .brand-mark {

@@ -96,7 +96,7 @@ address {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-flower);
+  outline: 3px solid var(--ink-primary);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -123,34 +123,57 @@ address {
   padding-block: var(--section-pad-y);
 }
 
-/* Mortex — fine cement texture drawn with SVG noise (no photo, no filter cost on scroll) */
+/* Mortex (dark) — real mortex photo under a soft charcoal veil; used only for CTA / footer / drawer */
 .mortex {
   position: relative;
   color: var(--ink-on-dark);
-  background:
-    radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
-    radial-gradient(90% 70% at 90% 100%, rgba(0, 0, 0, 0.28), transparent 60%),
-    linear-gradient(160deg, #70757a 0%, #4a4f54 52%, #34383c 100%);
+  background-color: #2a2d30;
+  background-image:
+    linear-gradient(150deg, rgba(34, 37, 40, 0.5) 0%, rgba(48, 52, 56, 0.58) 100%),
+    url("../assets/images/real-mortex-dark.jpg");
+  background-size: cover;
+  background-position: center;
   isolation: isolate;
 }
 
-.mortex::before {
+/* Mist — soft, hazy light-gray mortex: blurred cement clouds + fine grain over a pale base (no portrait, no flat fill) */
+.mist {
+  position: relative;
+  color: var(--ink-primary);
+  --surface-ink: var(--ink-primary);
+  --surface-ink-soft: var(--ink-secondary);
+  --surface-line: rgba(31, 35, 38, 0.18);
+  --surface-card: rgba(255, 255, 255, 0.62);
+  background-color: #eceded;
+  background-image:
+    radial-gradient(60% 55% at 18% 8%, rgba(255, 255, 255, 0.85), transparent 72%),
+    radial-gradient(55% 50% at 92% 88%, rgba(255, 255, 255, 0.55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271400%27%20height=%27900%27%3E%3Cfilter%20id=%27c%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.0055%200.0085%27%20numOctaves=%273%27%20seed=%277%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.56%20%200%200%200%200%20.58%20%200%200%200%200%20.6%20%201.3%200%200%200%20-.34%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23c%29%27/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #f1f2f2 0%, #e4e6e7 100%);
+  background-size: auto, auto, 100% 100%, auto;
+  isolation: isolate;
+}
+
+.mist::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.34;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27260%27%20height=%27260%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.85%27%20numOctaves=%274%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201.1%20-.1%27/%3E%3C/filter%3E%3Crect%20width=%27260%27%20height=%27260%27%20filter=%27url%28%23n%29%27/%3E%3C/svg%3E");
 }
 
 .mortex-light {
-  background:
-    radial-gradient(100% 80% at 80% 0%, #ffffff 0%, transparent 60%),
-    linear-gradient(180deg, #eceeef 0%, #dcdfe1 100%);
-  isolation: isolate;
   position: relative;
+  background-color: #eff0f0;
+  background-image:
+    radial-gradient(60% 50% at 80% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+    url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271400%27%20height=%27900%27%3E%3Cfilter%20id=%27c%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.0055%200.0085%27%20numOctaves=%273%27%20seed=%277%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.56%20%200%200%200%200%20.58%20%200%200%200%200%20.6%20%201.3%200%200%200%20-.34%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23c%29%27/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f3f4f4 0%, #e6e8e9 100%);
+  background-size: auto, 100% 100%, auto;
+  isolation: isolate;
 }
 
 .mortex-light::before {
@@ -159,10 +182,11 @@ address {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.14;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .55 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27260%27%20height=%27260%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.85%27%20numOctaves=%274%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%201.1%20-.1%27/%3E%3C/filter%3E%3Crect%20width=%27260%27%20height=%27260%27%20filter=%27url%28%23n%29%27/%3E%3C/svg%3E");
 }
+
 
 /* Silver shimmering text */
 .silver-text {
