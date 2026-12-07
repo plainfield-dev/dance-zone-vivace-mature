@@ -177,7 +177,7 @@
     var layer = document.createElement("div");
     layer.className = "petals";
     layer.setAttribute("aria-hidden", "true");
-    var count = window.innerWidth < 700 ? 6 : 9;
+    var count = window.innerWidth < 700 ? 8 : 11;
     for (var i = 0; i < count; i++) {
       var p = document.createElement("span");
       p.className = "petal";
@@ -185,7 +185,7 @@
         return a + Math.random() * (b - a);
       };
       p.style.setProperty("--x", rnd(0, 96).toFixed(1) + "%");
-      p.style.setProperty("--s", rnd(18, 28).toFixed(0) + "px");
+      p.style.setProperty("--s", rnd(22, 35).toFixed(0) + "px");
       p.style.setProperty("--t", rnd(28, 44).toFixed(1) + "s");
       p.style.setProperty("--dl", (-rnd(0, 44)).toFixed(1) + "s");
       p.style.setProperty("--r", rnd(5, 8).toFixed(1) + "s");

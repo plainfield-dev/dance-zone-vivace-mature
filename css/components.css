@@ -497,13 +497,13 @@
     opacity: 0;
   }
   8% {
-    opacity: 0.6;
+    opacity: 0.85;
   }
   50% {
     transform: translate3d(var(--sway, 60px), 55vh, 0);
   }
   92% {
-    opacity: 0.6;
+    opacity: 0.85;
   }
   100% {
     transform: translate3d(calc(var(--sway, 60px) * -0.6), 112vh, 0);
@@ -843,7 +843,7 @@
 
 /* Petals: slightly translucent so they never hide text */
 .petal {
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 @media (prefers-reduced-motion: reduce) {
