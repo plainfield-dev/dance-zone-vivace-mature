@@ -1,83 +1,88 @@
 /* ==========================================================================
-   Design Tokens — Dance zone VIVACE / Style C "Mature"
-   Mortex gray × Silver × White × Botanical × Modern
+   Design Tokens — Dance zone VIVACE / Style C Renewed
+   Warm White × Botanical Green × Flower Rose × Soft Silver × Zen Maru Gothic
    ========================================================================== */
 
 :root {
   color-scheme: only light;
-  /* Surface — White, Silver, Mortex */
+  /* Surface — Bright White, Warm Mist, Soft Silver */
   --bg-white: #ffffff;
-  --bg-mist: #f4f5f5;
-  --bg-silver: #e6e8e9;
-  --bg-mortex: #a4a8ac;
-  --bg-mortex-deep: #23262a;
-  --bg-mortex-ink: #181a1c;
+  --bg-mist: #f9f7f5;
+  --bg-blush: #fdf4f6;
+  --bg-silver: #eceae8;
+  --bg-mortex: #9a9ea2;
+  --bg-mortex-deep: #32363a;
+  --bg-mortex-ink: #24272a;
 
   /* Ink */
-  --ink-primary: #1f2326;
-  --ink-secondary: #3b4146;
-  --ink-muted: #565d63;
+  --ink-primary: #262423;
+  --ink-secondary: #484543;
+  --ink-muted: #696461;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-soft: #dfe2e4;
+  --ink-on-dark-soft: #eae7e4;
 
-  /* Accent — Botanical green & Flower coral (AA on white / on dark) */
-  --accent-leaf: #2b2f33;
-  --accent-leaf-hover: #121416;
-  --accent-leaf-light: #b4b9c2;
-  --accent-flower: #4b5158;
-  --accent-flower-light: #c8ccd1;
-  --accent-sun: #b4b9c2;
+  /* Accent — Style B Botanical Green & Flower Rose (AA on white / on dark) */
+  --accent-leaf: #2f6a52;
+  --accent-leaf-hover: #235240;
+  --accent-leaf-light: #8fc9ae;
+  --accent-flower: #c23f5f;
+  --accent-flower-hover: #a6324f;
+  --accent-flower-light: #f4a6b8;
+  --accent-flower-soft: #fdf2f5;
+  --accent-sun: #f2c14e;
+  --accent-champagne: #d8c99f;
 
-  /* Surface ink — swapped by .mist (light misty mortex) */
+  /* Surface ink — swapped by .mist */
   --surface-ink: #ffffff;
-  --surface-ink-soft: #dfe2e4;
-  --surface-line: rgba(255, 255, 255, 0.22);
-  --surface-card: rgba(255, 255, 255, 0.1);
+  --surface-ink-soft: #eae7e4;
+  --surface-line: rgba(255, 255, 255, 0.24);
+  --surface-card: rgba(255, 255, 255, 0.12);
 
-  --line-subtle: rgba(31, 35, 38, 0.14);
-  --line-strong: rgba(31, 35, 38, 0.34);
+  --line-subtle: rgba(38, 36, 35, 0.12);
+  --line-strong: rgba(38, 36, 35, 0.28);
   --line-on-dark: rgba(255, 255, 255, 0.22);
 
-  --grad-silver: linear-gradient(105deg, #8d9296 0%, #e9ebec 24%, #ffffff 40%, #9ca1a5 62%, #e4e6e7 82%, #868b8f 100%);
-  --grad-leaf: linear-gradient(135deg, #26292c, #3f444a);
-  --grad-flower: linear-gradient(135deg, #4b5158, #6b7279);
+  --grad-silver: linear-gradient(105deg, #9a9da0 0%, #eceef0 24%, #ffffff 42%, #b5b9bc 64%, #eaeced 84%, #8f9397 100%);
+  --grad-leaf: linear-gradient(135deg, #2f6a52, #4f9a76);
+  --grad-flower: linear-gradient(135deg, #c23f5f, #e8788f);
+  --grad-champagne: linear-gradient(105deg, #b89852 0%, #e8d8a8 30%, #c23f5f 62%, #d8b578 88%, #b89852 100%);
 
-  /* Typography */
-  --font-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  /* Typography — Unified Zen Maru Gothic for headings & body */
+  --font-jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
   --font-en: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
 
   /* Fluid Type Scale — body never below 17px (readers aged 50–70) */
   --text-xs: 0.875rem;
-  --text-sm: 1rem;
+  --text-sm: 0.9375rem;
   --text-base: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
-  --text-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4rem);
-  --text-h3: clamp(1.3rem, 1.18rem + 0.6vw, 1.7rem);
-  --text-h2: clamp(1.9rem, 1.45rem + 2vw, 3rem);
-  --text-h1: clamp(2.5rem, 1.7rem + 4.4vw, 4.8rem);
-  --text-display-en: clamp(3rem, 1.5rem + 6vw, 7rem);
+  --text-lead: clamp(1.125rem, 1.06rem + 0.35vw, 1.32rem);
+  --text-h3: clamp(1.25rem, 1.14rem + 0.55vw, 1.6rem);
+  --text-h2: clamp(1.75rem, 1.38rem + 1.8vw, 2.75rem);
+  --text-h1: clamp(2.4rem, 1.65rem + 4vw, 4.5rem);
+  --text-display-en: clamp(2.8rem, 1.4rem + 5.5vw, 6.5rem);
 
-  /* Layout & Spacing */
+  /* Layout & Spacing — Generous rounded corners (Style B warmth) */
   --container-max: 1200px;
-  --container-narrow: 860px;
-  --gutter: clamp(24px, 6vw, 80px);
-  --section-pad-y: clamp(96px, 13vw, 184px);
+  --container-narrow: 880px;
+  --gutter: clamp(20px, 5.5vw, 72px);
+  --section-pad-y: clamp(80px, 11vw, 152px);
   --header-height: 76px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
+  --radius-sm: 16px;
+  --radius-md: 26px;
+  --radius-lg: 40px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.25, 0.8, 0.25, 1); /* soft, no overshoot */
-  --duration-fast: 0.5s;
-  --duration-base: 1.1s;
-  --duration-slow: 1.7s;
-  --beat: 1.2s; /* slow waltz */
+  --ease-bounce: cubic-bezier(0.28, 0.9, 0.3, 1.06);
+  --duration-fast: 0.4s;
+  --duration-base: 0.95s;
+  --duration-slow: 1.5s;
+  --beat: 1.1s;
 
-  /* Elevation */
-  --shadow-soft: 0 24px 60px rgba(31, 35, 38, 0.10);
-  --shadow-lift: 0 32px 70px rgba(31, 35, 38, 0.18);
+  /* Elevation — Soft warm shadow */
+  --shadow-soft: 0 18px 46px rgba(44, 38, 35, 0.09);
+  --shadow-lift: 0 26px 64px rgba(44, 38, 35, 0.16);
 
   /* Z-index scale */
   --z-base: 1;
