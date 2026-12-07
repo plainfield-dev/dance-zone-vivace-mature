@@ -238,21 +238,21 @@
   position: absolute;
   left: max(4px, calc(50% - min(48vw, 290px)));
   bottom: 6%;
-  width: clamp(120px, 34vw, 190px);
-  aspect-ratio: 4 / 4.4;
-  border-radius: 2px;
-  overflow: hidden;
-  padding: 5px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #b4b9c2;
-  box-shadow: var(--shadow-soft);
+  width: clamp(104px, 28vw, 160px);
+  aspect-ratio: 552 / 344;
+  /* flowers only: no card, frame or background — sits directly on the photo */
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 10px rgba(31, 35, 38, 0.22));
   animation: floatY 10s ease-in-out -2s infinite;
 }
 
 .hero-photo-sub img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -1343,7 +1343,8 @@ img.flower-cut {
 }
 
 .hero-photo-sub img.flower-cut {
-  padding: 2%;
+  padding: 0;
+  background: none;
 }
 
 .gallery-item img.flower-cut {
