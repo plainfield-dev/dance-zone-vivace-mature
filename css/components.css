@@ -234,7 +234,7 @@
 .drawer-link-en {
   font-family: var(--font-en);
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   color: var(--ink-on-dark-soft);
 }
@@ -780,7 +780,7 @@
   font-family: var(--font-en);
   font-weight: 500;
   letter-spacing: 0.22em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-on-dark-soft);
   margin-bottom: 14px;
 }

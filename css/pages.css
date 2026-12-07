@@ -45,7 +45,7 @@
   font-family: var(--font-en);
   font-weight: 600;
   letter-spacing: 0.2em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: #cfeede;
 }
 
@@ -368,7 +368,7 @@
   font-family: var(--font-en);
   font-weight: 600;
   letter-spacing: 0.24em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--accent-flower-light);
   margin-bottom: 12px;
 }
@@ -831,7 +831,7 @@
 .trial-label {
   font-family: var(--font-en);
   letter-spacing: 0.2em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   margin-bottom: 8px;
   display: block;
 }

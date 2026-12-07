@@ -43,7 +43,7 @@
 
   /* Fluid Type Scale — body never below 17px (readers aged 50–70) */
   --text-xs: 0.875rem;
-  --text-sm: 0.9375rem;
+  --text-sm: 1rem;
   --text-base: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
   --text-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4rem);
   --text-h3: clamp(1.3rem, 1.18rem + 0.6vw, 1.7rem);
