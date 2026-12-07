@@ -1503,9 +1503,18 @@ img.flower-cut {
   background: var(--bg-mist);
 }
 
+/* Closed days: dark cell with light date / label text (explicit colours, no theme dependence) */
 .cal-cell.is-closed {
-  background: #eceef0;
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(31, 35, 38, 0.05) 6px 7px);
+  background-color: #4a5056;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) 6px, rgba(255, 255, 255, 0.07) 6px, rgba(255, 255, 255, 0.07) 7px);
+}
+
+.cal-cell.is-closed .cal-num {
+  color: #ffffff;
+}
+
+.cal-cell.is-closed .cal-sub {
+  color: #e9ebed;
 }
 
 .cal-num {
