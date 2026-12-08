@@ -33,6 +33,7 @@
   var floatingBar = document.querySelector("[data-floating-bar]");
   var footer = document.querySelector(".site-footer");
   var progress = document.querySelector("[data-progress]");
+  var acornCompanion = document.querySelector("[data-acorn-companion]");
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
@@ -48,7 +49,11 @@
       if (footer) {
         near = footer.getBoundingClientRect().top < window.innerHeight - 40;
       }
-      floatingBar.classList.toggle("is-visible", y > 360 && !near);
+      var barVisible = y > 360 && !near;
+      floatingBar.classList.toggle("is-visible", barVisible);
+      if (acornCompanion) {
+        acornCompanion.classList.toggle("is-above-bar", barVisible);
+      }
     }
   }
 
@@ -251,6 +256,67 @@
     },
     { passive: true }
   );
+  /* 7. Scroll-following acorn companion (tap speech bubble & hop) ---------- */
+  if (acornCompanion) {
+    var acornBtn = acornCompanion.querySelector("[data-acorn-btn]");
+    var acornBubble = acornCompanion.querySelector("[data-acorn-bubble]");
+    var ACORN_LINES = [
+      "いっしょに踊ろう♪",
+      "きょうもステキな1日に！",
+      "ワルツって気持ちいいよ〜",
+      "無料体験、気軽にきてね♪",
+      "ステップたのしいね！",
+      "またタップしてくれた♪",
+      "VIVACEへようこそ！"
+    ];
+    var acornIndex = -1;
+    var acornBubbleTimer = null;
+    var acornHopTimer = null;
+    var acornLastY = window.scrollY || window.pageYOffset;
+    var acornScrollResetTimer = null;
+
+    if (acornBtn && acornBubble) {
+      acornBtn.addEventListener("click", function () {
+        acornIndex = (acornIndex + 1) % ACORN_LINES.length;
+        acornBubble.textContent = ACORN_LINES[acornIndex];
+        acornBubble.classList.add("is-open");
+
+        if (acornBubbleTimer) window.clearTimeout(acornBubbleTimer);
+        acornBubbleTimer = window.setTimeout(function () {
+          acornBubble.classList.remove("is-open");
+        }, 3800);
+
+        if (!prefersReduced) {
+          acornBtn.classList.remove("is-hopping");
+          void acornBtn.offsetWidth;
+          acornBtn.classList.add("is-hopping");
+          if (acornHopTimer) window.clearTimeout(acornHopTimer);
+          acornHopTimer = window.setTimeout(function () {
+            acornBtn.classList.remove("is-hopping");
+          }, 520);
+        }
+      });
+
+      if (!prefersReduced) {
+        window.addEventListener(
+          "scroll",
+          function () {
+            var curY = window.scrollY || window.pageYOffset;
+            var delta = curY - acornLastY;
+            acornLastY = curY;
+            var offset = Math.max(-6, Math.min(6, -delta * 0.18));
+            acornBtn.style.setProperty("--acorn-scroll-y", offset.toFixed(1) + "px");
+            if (acornScrollResetTimer) window.clearTimeout(acornScrollResetTimer);
+            acornScrollResetTimer = window.setTimeout(function () {
+              acornBtn.style.setProperty("--acorn-scroll-y", "0px");
+            }, 160);
+          },
+          { passive: true }
+        );
+      }
+    }
+  }
+
   window.addEventListener("resize", onFrame);
   onFrame();
 })();
